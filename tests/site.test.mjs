@@ -45,9 +45,10 @@ test('index.html: English default, UTF-8, RTL-ready document', () => {
 });
 
 test('brand is consistently Dev313station everywhere', () => {
+  const email = 'Dev.station.313@protonmail.com';
   const files = ['index.html', 'styles.css', 'i18n.js', 'site.js', 'README.md', 'favicon.svg'];
   for (const file of files) {
-    const content = read(file);
+    const content = read(file).split(email).join('EMAIL');
     assert.doesNotMatch(content, /Dev313-station/, `${file} must not use Dev313-station`);
     assert.doesNotMatch(content, /Dev\.station\.313/, `${file} must not use Dev.station.313`);
   }
@@ -174,6 +175,19 @@ test('project cards: English names, links and unpublished Web Analysis', () => {
   assert.doesNotMatch(webAnalysisCard, /card-link-card|href="https?:/, 'unpublished project must not link out');
   assert.match(html, /data-i18n="projects\.arabicNote"/);
   assert.match(dict.en['projects.arabicNote'], /Arabic UI is supported inside each project/);
+});
+
+test('contact section exposes the email address as a mailto link', () => {
+  const email = 'Dev.station.313@protonmail.com';
+  const contact = html.match(/<section[^>]*id="contact"[\s\S]*?<\/section>/)[0];
+  assert.ok(contact.includes(`href="mailto:${email}"`), 'mailto link missing from contact section');
+  assert.ok(contact.includes(`<span>${email}</span>`), 'visible email address missing');
+  assert.match(contact, /data-i18n="contact\.emailTitle"/);
+  assert.match(contact, /data-i18n="contact\.emailDesc"/);
+  assert.match(dict.en['contact.intro'], /email me directly/);
+  assert.match(dict.ar['contact.intro'], /البريد الإلكتروني/);
+  assert.equal(dict.en['contact.emailTitle'], 'Email');
+  assert.match(dict.ar['contact.emailTitle'], /[\u0600-\u06FF]/);
 });
 
 test('books and gallery hold visible placeholders', () => {

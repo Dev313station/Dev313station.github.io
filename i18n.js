@@ -63,8 +63,9 @@
 
       'contact.eyebrow': 'Contact',
       'contact.title': 'Get in touch',
-      'contact.intro':
-        'Find my code and projects on GitHub. More contact details will be added soon.',
+      'contact.intro': 'Find my code and projects on GitHub, or email me directly.',
+      'contact.emailTitle': 'Email',
+      'contact.emailDesc': 'For collaboration, questions and security reports',
       'contact.githubDesc': 'Repositories, releases and issues',
       'contact.reposTitle': 'All repositories',
       'contact.reposDesc': 'Everything public under Dev313station',
@@ -130,8 +131,9 @@
 
       'contact.eyebrow': 'التواصل',
       'contact.title': 'تواصل معي',
-      'contact.intro':
-        'تجد أكوادي ومشاريعي على GitHub. سأضيف وسائل تواصل إضافية قريباً.',
+      'contact.intro': 'تجد أكوادي ومشاريعي على GitHub، أو راسلني مباشرة عبر البريد الإلكتروني.',
+      'contact.emailTitle': 'البريد الإلكتروني',
+      'contact.emailDesc': 'للتعاون والأسئلة والتبليغات الأمنية',
       'contact.githubDesc': 'المستودعات والإصدارات والقضايا',
       'contact.reposTitle': 'كل المستودعات',
       'contact.reposDesc': 'كل ما هو عام تحت حساب Dev313station',
