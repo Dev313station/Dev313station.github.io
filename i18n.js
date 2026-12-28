@@ -8,15 +8,19 @@
   var D313_I18N = {
     en: {
       'a11y.skip': 'Skip to content',
+      'a11y.backToTop': 'Back to top',
       'nav.home': 'Dev313station home',
       'nav.menu': 'Open menu',
       'nav.projects': 'Projects',
       'nav.books': 'Books',
       'nav.gallery': 'Gallery',
       'nav.links': 'Links',
+      'nav.awesome': 'Awesome',
+      'nav.localhosting': 'Localhosting',
       'nav.contact': 'Contact',
       'nav.langToggle': 'Switch language',
       'nav.langTarget': 'العربية',
+      'nav.theme': 'Toggle light / dark theme',
 
       'hero.badge': 'LOCAL-FIRST · OPEN SOURCE',
       'hero.headline': 'Security tooling that',
@@ -31,6 +35,8 @@
       'hero.stat2Value': 'AR / EN',
       'hero.stat3Label': 'Local-first',
       'hero.stat3Value': '100%',
+      'hero.stat4Label': 'Curated links',
+      'hero.stat4Value': '55',
 
       'projects.eyebrow': 'Projects',
       'projects.title': 'Things I build',
@@ -62,6 +68,9 @@
       'gallery.placeholder': 'Image placeholder',
       'gallery.note': 'Replace these tiles with real images in assets/.',
 
+      'links.filterLabel': 'Filter links',
+      'links.filterPlaceholder': 'Filter by name, domain or topic…',
+      'links.filterEmpty': 'No links match your filter.',
       'links.eyebrow': 'Links',
       'links.title': 'Worth bookmarking',
       'links.intro':
@@ -119,11 +128,59 @@
       'links.linux.desc': 'The Linux kernel source.',
       'links.react.desc': 'React — the library for component-based user interfaces.',
 
+      'awesome.eyebrow': 'Awesome',
+      'awesome.title': 'Awesome lists worth following',
+      'awesome.intro':
+        'Community-maintained "awesome" lists that map the best of open source by language, field and goal — start from the master list, then drill down.',
+      'awesome.group': 'Curated awesome lists',
+      'awesome.groupDesc': 'Hand-picked indexes of tools, guides and resources.',
+      'awesome.note': 'Star counts rounded from GitHub (December 2026).',
+      'awesome.master.desc': 'The master index of awesome lists on every topic.',
+      'awesome.python.desc': 'The definitive list for "I want to do X in Python".',
+      'awesome.secret.desc': 'Inspiring lists, manuals, cheatsheets and hacks for engineers.',
+      'awesome.go.desc': 'Curated Go frameworks, libraries and software.',
+      'awesome.hacking.desc': 'Awesome lists for hackers, pentesters and security researchers.',
+      'awesome.mac.desc': 'High-quality macOS software, tools and utilities.',
+      'awesome.beginners.desc': 'Open-source projects that welcome first-time contributors.',
+      'awesome.interviews.desc': 'Curated interview questions for every tech role.',
+      'awesome.scalability.desc': 'Patterns for scalable, reliable and performant systems.',
+      'awesome.react.desc': 'Everything around the React ecosystem.',
+      'awesome.cpp.desc': 'C++ frameworks, libraries and learning resources.',
+      'awesome.rust.desc': 'Rust code, libraries and learning resources.',
+
+      'localhosting.eyebrow': 'Localhosting',
+      'localhosting.title': 'Free services you can host yourself',
+      'localhosting.intro':
+        'Self-hosted apps that run fully on your own machine or LAN — no subscription, no cloud dependency and no tracking.',
+      'localhosting.group': 'Self-hosted apps',
+      'localhosting.groupDesc':
+        'Free software you can run locally, from one container to a full private cloud.',
+      'localhosting.note': 'Star counts rounded from GitHub (December 2026).',
+      'localhosting.selfhosted.desc': 'The directory of free network services you can host yourself.',
+      'localhosting.n8n.desc': 'Workflow automation with native AI, run on your own server.',
+      'localhosting.openwebui.desc':
+        'Local AI chat interface for Ollama and OpenAI-compatible APIs.',
+      'localhosting.immich.desc': 'Self-hosted photo and video backup for your phone and library.',
+      'localhosting.stirling.desc': 'Local PDF editing, conversion and signing suite.',
+      'localhosting.uptime.desc': 'Self-hosted uptime monitor with alerts and status pages.',
+      'localhosting.hass.desc': 'Home automation that runs locally without cloud dependency.',
+      'localhosting.vaultwarden.desc': 'Lightweight Bitwarden-compatible password server.',
+      'localhosting.coolify.desc': 'Self-hosted PaaS alternative to Vercel and Heroku.',
+      'localhosting.nocodb.desc': 'Self-hostable Airtable alternative built on SQL.',
+      'localhosting.pihole.desc': 'Network-wide ad and tracker blocking for your LAN.',
+      'localhosting.jellyfin.desc': 'Free media server for your own films, music and shows.',
+      'localhosting.gitea.desc': 'Self-hosted Git service with issues, wiki and CI.',
+      'localhosting.paperless.desc': 'Document management with OCR, tags and full-text search.',
+      'localhosting.portainer.desc': 'Container management UI for local Docker and Kubernetes.',
+      'localhosting.nextcloud.desc': 'Private cloud for files, calendars and contacts.',
+
       'contact.eyebrow': 'Contact',
       'contact.title': 'Get in touch',
       'contact.intro': 'Find my code and projects on GitHub, or email me directly.',
       'contact.emailTitle': 'Email',
       'contact.emailDesc': 'For collaboration, questions and security reports',
+      'contact.copyEmail': 'Copy email',
+      'contact.emailCopied': 'Email copied to clipboard',
       'contact.githubDesc': 'Repositories, releases and issues',
       'contact.reposTitle': 'All repositories',
       'contact.reposDesc': 'Everything public under Dev313station',
@@ -131,19 +188,29 @@
       'footer.tagline': 'Local-first security tools and open-source experiments.',
       'footer.arabic': 'Arabic UI is supported inside every project.',
       'footer.theme': 'Theme inspired by Web Check by Alicia Sykes (MIT).',
+      'footer.updated': 'Last updated: 28 December 2026',
       'footer.rights': '© 2026 Dev313station',
+
+      'palette.open': 'Open command palette',
+      'palette.placeholder': 'Jump to a section or search links…',
+      'palette.empty': 'No results',
+      'palette.hint': '↑↓ to move · Enter to open · Esc to close',
     },
     ar: {
       'a11y.skip': 'تجاوز إلى المحتوى',
+      'a11y.backToTop': 'العودة إلى الأعلى',
       'nav.home': 'الصفحة الرئيسية Dev313station',
       'nav.menu': 'فتح القائمة',
       'nav.projects': 'المشاريع',
       'nav.books': 'الكتب',
       'nav.gallery': 'المعرض',
       'nav.links': 'روابط',
+      'nav.awesome': 'قوائم Awesome',
+      'nav.localhosting': 'استضافة محلية',
       'nav.contact': 'التواصل',
       'nav.langToggle': 'تبديل اللغة',
       'nav.langTarget': 'English',
+      'nav.theme': 'تبديل الوضع الفاتح/الداكن',
 
       'hero.badge': 'محلي أولاً · مفتوح المصدر',
       'hero.headline': 'أدوات أمنية',
@@ -158,6 +225,8 @@
       'hero.stat2Value': 'AR / EN',
       'hero.stat3Label': 'محلي أولاً',
       'hero.stat3Value': '100%',
+      'hero.stat4Label': 'روابط مختارة',
+      'hero.stat4Value': '55',
 
       'projects.eyebrow': 'المشاريع',
       'projects.title': 'ما أبنيه',
@@ -188,6 +257,9 @@
       'gallery.placeholder': 'صورة مؤقتة',
       'gallery.note': 'استبدل هذه المربعات بصور حقيقية في المجلد assets/.',
 
+      'links.filterLabel': 'فلترة الروابط',
+      'links.filterPlaceholder': 'فلترة بالاسم أو النطاق أو الموضوع…',
+      'links.filterEmpty': 'لا توجد روابط تطابق الفلترة.',
       'links.eyebrow': 'روابط',
       'links.title': 'روابط تستحق الحفظ',
       'links.intro':
@@ -241,11 +313,58 @@
       'links.linux.desc': 'كود نواة Linux.',
       'links.react.desc': 'React — مكتبة واجهات المستخدم المبنية على المكوّنات.',
 
+      'awesome.eyebrow': 'Awesome',
+      'awesome.title': 'قوائم Awesome التي تستحق المتابعة',
+      'awesome.intro':
+        'قوائم "awesome" التي يصونها المجتمع وترسم أفضل ما في المصادر المفتوحة حسب اللغة والمجال والهدف — ابدأ من القائمة الرئيسية ثم تعمّق منها.',
+      'awesome.group': 'قوائم Awesome المنسّقة',
+      'awesome.groupDesc': 'فهارس مختارة بعناية للأدوات والأدلة والموارد.',
+      'awesome.note': 'أعداد النجوم مقرَّبة من GitHub (ديسمبر 2026).',
+      'awesome.master.desc': 'الفهرس الرئيسي لقوائم awesome في كل موضوع.',
+      'awesome.python.desc': 'القائمة المرجعية لسؤال "أريد أن أفعل كذا في Python".',
+      'awesome.secret.desc': 'قوائم ومراجع وأوراق غش وأفكار ملهمة للمهندسين.',
+      'awesome.go.desc': 'أطر ومكتبات وبرمجيات Go منسّقة.',
+      'awesome.hacking.desc': 'قوائم awesome للهاكرز ومختبري الاختراق وباحثي الأمن.',
+      'awesome.mac.desc': 'برمجيات وأدوات macOS عالية الجودة.',
+      'awesome.beginners.desc': 'مشاريع مفتوحة المصدر ترحّب بالمساهمين الجدد.',
+      'awesome.interviews.desc': 'أسئلة مقابلات منسّقة لكل مسار تقني.',
+      'awesome.scalability.desc': 'أنماط لبناء أنظمة قابلة للتوسّع وموثوقة وعالية الأداء.',
+      'awesome.react.desc': 'كل ما يتعلق بمنظومة React.',
+      'awesome.cpp.desc': 'أطر ومكتبات وموارد تعليمية لـ C++.',
+      'awesome.rust.desc': 'أكواد ومكتبات وموارد تعليمية لـ Rust.',
+
+      'localhosting.eyebrow': 'استضافة محلية',
+      'localhosting.title': 'خدمات مجانية تستضيفها بنفسك',
+      'localhosting.intro':
+        'تطبيقات تستضيفها بالكامل على جهازك أو شبكتك المحلية — بلا اشتراك ولا اعتماد على السحابة ولا تتبّع.',
+      'localhosting.group': 'تطبيقات الاستضافة الذاتية',
+      'localhosting.groupDesc':
+        'برمجيات مجانية تشغّلها محلياً، من حاوية واحدة إلى سحابة خاصة كاملة.',
+      'localhosting.note': 'أعداد النجوم مقرَّبة من GitHub (ديسمبر 2026).',
+      'localhosting.selfhosted.desc': 'دليل الخدمات الشبكية المجانية التي تستضيفها بنفسك.',
+      'localhosting.n8n.desc': 'أتمتة سير العمل بذكاء اصطناعي مدمج على خادمك.',
+      'localhosting.openwebui.desc': 'واجهة دردشة ذكاء اصطناعي محلية لـ Ollama وواجهات OpenAI.',
+      'localhosting.immich.desc': 'نسخ احتياطي للصور والفيديو على جهازك.',
+      'localhosting.stirling.desc': 'تحرير وتحويل وتوقيع ملفات PDF محلياً.',
+      'localhosting.uptime.desc': 'مراقبة توفّر الخدمات مع تنبيهات وصفحات حالة.',
+      'localhosting.hass.desc': 'أتمتة المنزل تعمل محلياً بلا اعتماد على السحابة.',
+      'localhosting.vaultwarden.desc': 'خادم كلمات مرور خفيف متوافق مع Bitwarden.',
+      'localhosting.coolify.desc': 'بديل PaaS تستضيفه بنفسك عن Vercel وHeroku.',
+      'localhosting.nocodb.desc': 'بديل Airtable قابل للاستضافة الذاتية فوق SQL.',
+      'localhosting.pihole.desc': 'حجب الإعلانات والمتتبعات على مستوى الشبكة المحلية.',
+      'localhosting.jellyfin.desc': 'خادم وسائط مجاني لأفلامك وموسيقاك ومسلسلاتك.',
+      'localhosting.gitea.desc': 'خدمة Git تستضيفها بنفسك مع القضايا والويكي وCI.',
+      'localhosting.paperless.desc': 'إدارة مستندات مع OCR ووسوم وبحث نصي كامل.',
+      'localhosting.portainer.desc': 'واجهة إدارة حاويات Docker وKubernetes محلياً.',
+      'localhosting.nextcloud.desc': 'سحابة خاصة للملفات والتقويم وجهات الاتصال.',
+
       'contact.eyebrow': 'التواصل',
       'contact.title': 'تواصل معي',
       'contact.intro': 'تجد أكوادي ومشاريعي على GitHub، أو راسلني مباشرة عبر البريد الإلكتروني.',
       'contact.emailTitle': 'البريد الإلكتروني',
       'contact.emailDesc': 'للتعاون والأسئلة والتبليغات الأمنية',
+      'contact.copyEmail': 'نسخ البريد',
+      'contact.emailCopied': 'تم نسخ البريد إلى الحافظة',
       'contact.githubDesc': 'المستودعات والإصدارات والقضايا',
       'contact.reposTitle': 'كل المستودعات',
       'contact.reposDesc': 'كل ما هو عام تحت حساب Dev313station',
@@ -253,7 +372,13 @@
       'footer.tagline': 'أدوات أمنية محلية وتجارب مفتوحة المصدر.',
       'footer.arabic': 'واجهة اللغة العربية مدعومة داخل كل مشروع.',
       'footer.theme': 'الثيم مستوحى من Web Check للمطوّرة Alicia Sykes (رخصة MIT).',
+      'footer.updated': 'آخر تحديث: 28 ديسمبر 2026',
       'footer.rights': '© 2026 Dev313station',
+
+      'palette.open': 'فتح لوحة الأوامر',
+      'palette.placeholder': 'انتقل إلى قسم أو ابحث في الروابط…',
+      'palette.empty': 'لا نتائج',
+      'palette.hint': '↑↓ للتنقل · Enter للفتح · Esc للإغلاق',
     },
   };
 
@@ -284,6 +409,13 @@
     var titleNodes = root.querySelectorAll('[data-i18n-title]');
     for (var k = 0; k < titleNodes.length; k++) {
       titleNodes[k].setAttribute('title', t(lang, titleNodes[k].getAttribute('data-i18n-title')));
+    }
+    var placeholderNodes = root.querySelectorAll('[data-i18n-placeholder]');
+    for (var m = 0; m < placeholderNodes.length; m++) {
+      placeholderNodes[m].setAttribute(
+        'placeholder',
+        t(lang, placeholderNodes[m].getAttribute('data-i18n-placeholder')),
+      );
     }
   }
 
@@ -318,6 +450,8 @@
       var stored = localStorage.getItem(STORAGE_KEY);
       if (stored === 'ar' || stored === 'en') return stored;
     } catch (e) {}
+    var browser = typeof navigator !== 'undefined' && navigator.language ? navigator.language : '';
+    if (/^ar/i.test(browser)) return 'ar';
     return normalize(document.documentElement.lang);
   }
 

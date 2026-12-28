@@ -16,20 +16,59 @@
       content="Open-source, local-first security and privacy tools for Linux. English and Arabic interfaces."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dev313station.github.io/" />
+    <meta property="og:site_name" content="Dev313station" />
+    <meta property="og:image" content="https://dev313station.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Dev313station — local-first security tooling, curated links and self-hosted apps"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dev313station" />
+    <meta
+      name="twitter:description"
+      content="Open-source, local-first security and privacy tools for Linux. English and Arabic interfaces."
+    />
+    <meta name="twitter:image" content="https://dev313station.github.io/og-image.png" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Dev313station",
+        "url": "https://dev313station.github.io/",
+        "description": "Open-source, local-first security and privacy tools for Linux, with English and Arabic interfaces.",
+        "inLanguage": ["en", "ar"],
+        "author": {
+          "@type": "Person",
+          "name": "Dev313station",
+          "url": "https://github.com/Dev313station"
+        }
+      }
+    </script>
     <script>
       (function () {
         try {
           var lang = localStorage.getItem('dev313station.lang');
-          if (lang !== 'ar') lang = 'en';
+          if (lang !== 'ar' && lang !== 'en') {
+            var browser = navigator.language || '';
+            lang = browser.toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+          }
           document.documentElement.lang = lang;
           document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+          var theme = localStorage.getItem('dev313station.theme');
+          if (theme === 'light') document.documentElement.dataset.theme = 'light';
         } catch (e) {}
       })();
     </script>
   </head>
   <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
     <div class="bg-grid" aria-hidden="true">
@@ -84,7 +123,41 @@
         <a class="tab" href="#books" data-nav-link data-i18n="nav.books">Books</a>
         <a class="tab" href="#gallery" data-nav-link data-i18n="nav.gallery">Gallery</a>
         <a class="tab" href="#links" data-nav-link data-i18n="nav.links">Links</a>
+        <a class="tab" href="#awesome" data-nav-link data-i18n="nav.awesome">Awesome</a>
+        <a class="tab" href="#localhosting" data-nav-link data-i18n="nav.localhosting">Localhosting</a>
         <a class="tab" href="#contact" data-nav-link data-i18n="nav.contact">Contact</a>
+        <button
+          class="icon-btn"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle light / dark theme"
+          data-i18n-aria-label="nav.theme"
+          aria-pressed="false"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path>
+          </svg>
+        </button>
+        <button
+          class="icon-btn"
+          id="paletteButton"
+          type="button"
+          aria-label="Open command palette"
+          data-i18n-aria-label="palette.open"
+          aria-controls="palette"
+          aria-expanded="false"
+        >
+          <span aria-hidden="true">Ctrl K</span>
+        </button>
         <button
           class="lang-toggle"
           id="langToggle"
@@ -142,6 +215,7 @@
             <a
               class="btn btn-ghost"
               href="https://github.com/Dev313station"
+              target="_blank"
               rel="noopener noreferrer"
               data-i18n="hero.ctaGithub"
               >View on GitHub</a
@@ -160,6 +234,10 @@
             <div class="stat">
               <dt data-i18n="hero.stat3Label">Local-first</dt>
               <dd data-i18n="hero.stat3Value">100%</dd>
+            </div>
+            <div class="stat">
+              <dt data-i18n="hero.stat4Label">Curated links</dt>
+              <dd data-i18n="hero.stat4Value">55</dd>
             </div>
           </dl>
         </div>
@@ -239,7 +317,7 @@
               <li>Linux</li>
               <li>AR / EN</li>
             </ul>
-            <a class="card-link" href="https://github.com/Dev313station/Defense-Panel" rel="noopener noreferrer">
+            <a class="card-link" href="https://github.com/Dev313station/Defense-Panel" target="_blank" rel="noopener noreferrer">
               <span data-i18n="projects.repo">View repository</span>
               <span aria-hidden="true">→</span>
             </a>
@@ -260,7 +338,7 @@
               <li>React</li>
               <li>AR / EN</li>
             </ul>
-            <a class="card-link" href="https://github.com/Dev313station/Cloak-Panel" rel="noopener noreferrer">
+            <a class="card-link" href="https://github.com/Dev313station/Cloak-Panel" target="_blank" rel="noopener noreferrer">
               <span data-i18n="projects.repo">View repository</span>
               <span aria-hidden="true">→</span>
             </a>
@@ -380,6 +458,19 @@
           </p>
         </header>
 
+        <div class="link-tools">
+          <input
+            class="filter-input"
+            type="search"
+            data-filter-input
+            placeholder="Filter by name, domain or topic…"
+            aria-label="Filter links"
+            data-i18n-placeholder="links.filterPlaceholder"
+            data-i18n-aria-label="links.filterLabel"
+          />
+        </div>
+        <p class="filter-empty" data-i18n="links.filterEmpty" hidden>No links match your filter.</p>
+
         <div class="link-group">
           <div class="link-group-head">
             <h3 data-i18n="links.openSource">Open source</h3>
@@ -388,7 +479,7 @@
             </p>
           </div>
           <div class="link-grid">
-            <a class="link-card" href="https://github.com" rel="noopener noreferrer">
+            <a class="link-card" href="https://github.com" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">github.com</span>
               </span>
@@ -397,7 +488,7 @@
                 Home of open-source code, issues and releases.
               </p>
             </a>
-            <a class="link-card" href="https://gitlab.com" rel="noopener noreferrer">
+            <a class="link-card" href="https://gitlab.com" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">gitlab.com</span>
               </span>
@@ -406,7 +497,7 @@
                 Open-core Git platform with built-in CI/CD and DevOps.
               </p>
             </a>
-            <a class="link-card" href="https://distrowatch.com/" rel="noopener noreferrer">
+            <a class="link-card" href="https://distrowatch.com/" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">distrowatch.com</span>
               </span>
@@ -415,7 +506,7 @@
                 News, reviews and release tracking for every Linux and BSD distribution.
               </p>
             </a>
-            <a class="link-card" href="https://git.hiwiki.org/en" rel="noopener noreferrer">
+            <a class="link-card" href="https://git.hiwiki.org/en" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">git.hiwiki.org</span>
               </span>
@@ -424,7 +515,7 @@
                 HiWiki Git Store — a curated open-source software store and aggregator.
               </p>
             </a>
-            <a class="link-card" href="https://itsfoss.com/" rel="noopener noreferrer">
+            <a class="link-card" href="https://itsfoss.com/" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">itsfoss.com</span>
               </span>
@@ -433,7 +524,7 @@
                 Friendly tutorials and news about Linux and free software.
               </p>
             </a>
-            <a class="link-card" href="https://opensource.org/" rel="noopener noreferrer">
+            <a class="link-card" href="https://opensource.org/" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">opensource.org</span>
               </span>
@@ -442,7 +533,7 @@
                 Open Source Initiative — steward of the Open Source Definition and license list.
               </p>
             </a>
-            <a class="link-card" href="https://wiki.archlinux.org/" rel="noopener noreferrer">
+            <a class="link-card" href="https://wiki.archlinux.org/" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">wiki.archlinux.org</span>
               </span>
@@ -462,7 +553,7 @@
             </p>
           </div>
           <div class="link-grid">
-            <a class="link-card" href="https://huggingface.co/" rel="noopener noreferrer">
+            <a class="link-card" href="https://huggingface.co/" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">huggingface.co</span>
               </span>
@@ -471,7 +562,7 @@
                 Models, datasets and demos for open machine learning.
               </p>
             </a>
-            <a class="link-card" href="https://openrouter.ai/" rel="noopener noreferrer">
+            <a class="link-card" href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">openrouter.ai</span>
               </span>
@@ -480,7 +571,7 @@
                 One API for many hosted models, with routing and price comparison.
               </p>
             </a>
-            <a class="link-card" href="https://ollama.com/" rel="noopener noreferrer">
+            <a class="link-card" href="https://ollama.com/" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">ollama.com</span>
               </span>
@@ -490,7 +581,7 @@
             <a
               class="link-card"
               href="https://arxiv.org/list/cs.AI/recent"
-              rel="noopener noreferrer"
+              target="_blank" rel="noopener noreferrer"
             >
               <span class="link-top">
                 <span class="link-domain">arxiv.org</span>
@@ -498,7 +589,7 @@
               <h4>arXiv cs.AI</h4>
               <p data-i18n="links.arxiv.desc">Latest AI research preprints, updated daily.</p>
             </a>
-            <a class="link-card" href="https://huggingface.co/papers" rel="noopener noreferrer">
+            <a class="link-card" href="https://huggingface.co/papers" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">huggingface.co/papers</span>
               </span>
@@ -518,7 +609,7 @@
             </p>
           </div>
           <div class="link-grid">
-            <a class="link-card" href="https://thehackernews.com/" rel="noopener noreferrer">
+            <a class="link-card" href="https://thehackernews.com/" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">thehackernews.com</span>
               </span>
@@ -527,7 +618,7 @@
                 Fast daily coverage of breaches, vulnerabilities and malware.
               </p>
             </a>
-            <a class="link-card" href="https://krebsonsecurity.com/" rel="noopener noreferrer">
+            <a class="link-card" href="https://krebsonsecurity.com/" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">krebsonsecurity.com</span>
               </span>
@@ -536,7 +627,7 @@
                 Investigative reporting on cybercrime and security failures.
               </p>
             </a>
-            <a class="link-card" href="https://owasp.org/" rel="noopener noreferrer">
+            <a class="link-card" href="https://owasp.org/" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">owasp.org</span>
               </span>
@@ -545,7 +636,7 @@
                 The Top 10 and the community standards for application security.
               </p>
             </a>
-            <a class="link-card" href="https://attack.mitre.org/" rel="noopener noreferrer">
+            <a class="link-card" href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">attack.mitre.org</span>
               </span>
@@ -554,7 +645,7 @@
                 MITRE ATT&amp;CK — the knowledge base of real adversary tactics and techniques.
               </p>
             </a>
-            <a class="link-card" href="https://nvd.nist.gov/" rel="noopener noreferrer">
+            <a class="link-card" href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">nvd.nist.gov</span>
               </span>
@@ -566,7 +657,7 @@
             <a
               class="link-card"
               href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-              rel="noopener noreferrer"
+              target="_blank" rel="noopener noreferrer"
             >
               <span class="link-top">
                 <span class="link-domain">cisa.gov</span>
@@ -579,7 +670,7 @@
             <a
               class="link-card"
               href="https://portswigger.net/web-security"
-              rel="noopener noreferrer"
+              target="_blank" rel="noopener noreferrer"
             >
               <span class="link-top">
                 <span class="link-domain">portswigger.net</span>
@@ -603,7 +694,7 @@
             <a
               class="link-card"
               href="https://github.com/codecrafters-io/build-your-own-x"
-              rel="noopener noreferrer"
+              target="_blank" rel="noopener noreferrer"
             >
               <span class="link-top">
                 <span class="link-domain">github.com</span>
@@ -616,22 +707,8 @@
             </a>
             <a
               class="link-card"
-              href="https://github.com/sindresorhus/awesome"
-              rel="noopener noreferrer"
-            >
-              <span class="link-top">
-                <span class="link-domain">github.com</span>
-                <span class="link-stars">★ 560k</span>
-              </span>
-              <h4>sindresorhus / awesome</h4>
-              <p data-i18n="links.awesome.desc">
-                The master index of curated awesome lists on every topic.
-              </p>
-            </a>
-            <a
-              class="link-card"
               href="https://github.com/public-apis/public-apis"
-              rel="noopener noreferrer"
+              target="_blank" rel="noopener noreferrer"
             >
               <span class="link-top">
                 <span class="link-domain">github.com</span>
@@ -645,7 +722,7 @@
             <a
               class="link-card"
               href="https://github.com/freeCodeCamp/freeCodeCamp"
-              rel="noopener noreferrer"
+              target="_blank" rel="noopener noreferrer"
             >
               <span class="link-top">
                 <span class="link-domain">github.com</span>
@@ -659,7 +736,7 @@
             <a
               class="link-card"
               href="https://github.com/EbookFoundation/free-programming-books"
-              rel="noopener noreferrer"
+              target="_blank" rel="noopener noreferrer"
             >
               <span class="link-top">
                 <span class="link-domain">github.com</span>
@@ -673,7 +750,7 @@
             <a
               class="link-card"
               href="https://github.com/donnemartin/system-design-primer"
-              rel="noopener noreferrer"
+              target="_blank" rel="noopener noreferrer"
             >
               <span class="link-top">
                 <span class="link-domain">github.com</span>
@@ -687,7 +764,7 @@
             <a
               class="link-card"
               href="https://github.com/nilbuild/developer-roadmap"
-              rel="noopener noreferrer"
+              target="_blank" rel="noopener noreferrer"
             >
               <span class="link-top">
                 <span class="link-domain">github.com</span>
@@ -698,22 +775,8 @@
             </a>
             <a
               class="link-card"
-              href="https://github.com/awesome-selfhosted/awesome-selfhosted"
-              rel="noopener noreferrer"
-            >
-              <span class="link-top">
-                <span class="link-domain">github.com</span>
-                <span class="link-stars">★ 351k</span>
-              </span>
-              <h4>Awesome Selfhosted</h4>
-              <p data-i18n="links.selfhosted.desc">
-                Self-hosted alternatives to cloud services, with setup notes.
-              </p>
-            </a>
-            <a
-              class="link-card"
               href="https://github.com/torvalds/linux"
-              rel="noopener noreferrer"
+              target="_blank" rel="noopener noreferrer"
             >
               <span class="link-top">
                 <span class="link-domain">github.com</span>
@@ -722,7 +785,7 @@
               <h4>Linux</h4>
               <p data-i18n="links.linux.desc">The Linux kernel source.</p>
             </a>
-            <a class="link-card" href="https://github.com/react/react" rel="noopener noreferrer">
+            <a class="link-card" href="https://github.com/react/react" target="_blank" rel="noopener noreferrer">
               <span class="link-top">
                 <span class="link-domain">github.com</span>
                 <span class="link-stars">★ 252k</span>
@@ -740,6 +803,482 @@
         </p>
       </section>
 
+      <section class="section" id="awesome" aria-labelledby="awesome-title">
+        <header class="section-head">
+          <p class="eyebrow" data-i18n="awesome.eyebrow">Awesome</p>
+          <h2 id="awesome-title" data-i18n="awesome.title">Awesome lists worth following</h2>
+          <p class="section-intro" data-i18n="awesome.intro">
+            Community-maintained "awesome" lists that map the best of open source by language,
+            field and goal — start from the master list, then drill down.
+          </p>
+        </header>
+
+        <div class="link-tools">
+          <input
+            class="filter-input"
+            type="search"
+            data-filter-input
+            placeholder="Filter by name, domain or topic…"
+            aria-label="Filter links"
+            data-i18n-placeholder="links.filterPlaceholder"
+            data-i18n-aria-label="links.filterLabel"
+          />
+        </div>
+        <p class="filter-empty" data-i18n="links.filterEmpty" hidden>No links match your filter.</p>
+
+        <div class="link-group">
+          <div class="link-group-head">
+            <h3 data-i18n="awesome.group">Curated awesome lists</h3>
+            <p data-i18n="awesome.groupDesc">Hand-picked indexes of tools, guides and resources.</p>
+          </div>
+          <div class="link-grid">
+            <a
+              class="link-card"
+              href="https://github.com/sindresorhus/awesome"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 560k</span>
+              </span>
+              <h4>sindresorhus / awesome</h4>
+              <p data-i18n="awesome.master.desc">The master index of awesome lists on every topic.</p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/vinta/awesome-python"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 343k</span>
+              </span>
+              <h4>vinta / awesome-python</h4>
+              <p data-i18n="awesome.python.desc">The definitive list for "I want to do X in Python".</p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/trimstray/the-book-of-secret-knowledge"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 270k</span>
+              </span>
+              <h4>The Book of Secret Knowledge</h4>
+              <p data-i18n="awesome.secret.desc">
+                Inspiring lists, manuals, cheatsheets and hacks for engineers.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/avelino/awesome-go"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 202k</span>
+              </span>
+              <h4>avelino / awesome-go</h4>
+              <p data-i18n="awesome.go.desc">Curated Go frameworks, libraries and software.</p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/Hack-with-Github/Awesome-Hacking"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 129k</span>
+              </span>
+              <h4>Awesome Hacking</h4>
+              <p data-i18n="awesome.hacking.desc">
+                Awesome lists for hackers, pentesters and security researchers.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/jaywcjlove/awesome-mac"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 122k</span>
+              </span>
+              <h4>jaywcjlove / awesome-mac</h4>
+              <p data-i18n="awesome.mac.desc">High-quality macOS software, tools and utilities.</p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/MunGell/awesome-for-beginners"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 93k</span>
+              </span>
+              <h4>awesome-for-beginners</h4>
+              <p data-i18n="awesome.beginners.desc">
+                Open-source projects that welcome first-time contributors.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/DopplerHQ/awesome-interview-questions"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 86k</span>
+              </span>
+              <h4>Awesome Interview Questions</h4>
+              <p data-i18n="awesome.interviews.desc">Curated interview questions for every tech role.</p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/binhnguyennus/awesome-scalability"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 77k</span>
+              </span>
+              <h4>Awesome Scalability</h4>
+              <p data-i18n="awesome.scalability.desc">
+                Patterns for scalable, reliable and performant systems.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/enaqx/awesome-react"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 76k</span>
+              </span>
+              <h4>enaqx / awesome-react</h4>
+              <p data-i18n="awesome.react.desc">Everything around the React ecosystem.</p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/fffaraz/awesome-cpp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 75k</span>
+              </span>
+              <h4>fffaraz / awesome-cpp</h4>
+              <p data-i18n="awesome.cpp.desc">C++ frameworks, libraries and learning resources.</p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/rust-unofficial/awesome-rust"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 62k</span>
+              </span>
+              <h4>rust-unofficial / awesome-rust</h4>
+              <p data-i18n="awesome.rust.desc">Rust code, libraries and learning resources.</p>
+            </a>
+          </div>
+        </div>
+
+        <p class="section-note" data-i18n="awesome.note">
+          Star counts rounded from GitHub (December 2026).
+        </p>
+      </section>
+
+      <section class="section" id="localhosting" aria-labelledby="localhosting-title">
+        <header class="section-head">
+          <p class="eyebrow" data-i18n="localhosting.eyebrow">Localhosting</p>
+          <h2 id="localhosting-title" data-i18n="localhosting.title">
+            Free services you can host yourself
+          </h2>
+          <p class="section-intro" data-i18n="localhosting.intro">
+            Self-hosted apps that run fully on your own machine or LAN — no subscription, no cloud
+            dependency and no tracking.
+          </p>
+        </header>
+
+        <div class="link-tools">
+          <input
+            class="filter-input"
+            type="search"
+            data-filter-input
+            placeholder="Filter by name, domain or topic…"
+            aria-label="Filter links"
+            data-i18n-placeholder="links.filterPlaceholder"
+            data-i18n-aria-label="links.filterLabel"
+          />
+        </div>
+        <p class="filter-empty" data-i18n="links.filterEmpty" hidden>No links match your filter.</p>
+
+        <div class="link-group">
+          <div class="link-group-head">
+            <h3 data-i18n="localhosting.group">Self-hosted apps</h3>
+            <p data-i18n="localhosting.groupDesc">
+              Free software you can run locally, from one container to a full private cloud.
+            </p>
+          </div>
+          <div class="link-grid">
+            <a
+              class="link-card"
+              href="https://github.com/awesome-selfhosted/awesome-selfhosted"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 351k</span>
+              </span>
+              <h4>Awesome Selfhosted</h4>
+              <p data-i18n="localhosting.selfhosted.desc">
+                The directory of free network services you can host yourself.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/n8n-io/n8n"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 216k</span>
+              </span>
+              <h4>n8n</h4>
+              <p data-i18n="localhosting.n8n.desc">
+                Workflow automation with native AI, run on your own server.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/open-webui/open-webui"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 162k</span>
+              </span>
+              <h4>Open WebUI</h4>
+              <p data-i18n="localhosting.openwebui.desc">
+                Local AI chat interface for Ollama and OpenAI-compatible APIs.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/immich-app/immich"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 125k</span>
+              </span>
+              <h4>Immich</h4>
+              <p data-i18n="localhosting.immich.desc">
+                Self-hosted photo and video backup for your phone and library.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/Stirling-Tools/Stirling-PDF"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 100k</span>
+              </span>
+              <h4>Stirling PDF</h4>
+              <p data-i18n="localhosting.stirling.desc">
+                Local PDF editing, conversion and signing suite.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/louislam/uptime-kuma"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 96k</span>
+              </span>
+              <h4>Uptime Kuma</h4>
+              <p data-i18n="localhosting.uptime.desc">
+                Self-hosted uptime monitor with alerts and status pages.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/home-assistant/core"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 93k</span>
+              </span>
+              <h4>Home Assistant</h4>
+              <p data-i18n="localhosting.hass.desc">
+                Home automation that runs locally without cloud dependency.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/dani-garcia/vaultwarden"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 73k</span>
+              </span>
+              <h4>Vaultwarden</h4>
+              <p data-i18n="localhosting.vaultwarden.desc">
+                Lightweight Bitwarden-compatible password server.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/coollabsio/coolify"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 69k</span>
+              </span>
+              <h4>Coolify</h4>
+              <p data-i18n="localhosting.coolify.desc">Self-hosted PaaS alternative to Vercel and Heroku.</p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/nocodb/nocodb"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 66k</span>
+              </span>
+              <h4>NocoDB</h4>
+              <p data-i18n="localhosting.nocodb.desc">Self-hostable Airtable alternative built on SQL.</p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/pi-hole/pi-hole"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 63k</span>
+              </span>
+              <h4>Pi-hole</h4>
+              <p data-i18n="localhosting.pihole.desc">Network-wide ad and tracker blocking for your LAN.</p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/jellyfin/jellyfin"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 61k</span>
+              </span>
+              <h4>Jellyfin</h4>
+              <p data-i18n="localhosting.jellyfin.desc">
+                Free media server for your own films, music and shows.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/go-gitea/gitea"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 60k</span>
+              </span>
+              <h4>Gitea</h4>
+              <p data-i18n="localhosting.gitea.desc">
+                Self-hosted Git service with issues, wiki and CI.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/paperless-ngx/paperless-ngx"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 50k</span>
+              </span>
+              <h4>Paperless-ngx</h4>
+              <p data-i18n="localhosting.paperless.desc">
+                Document management with OCR, tags and full-text search.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/portainer/portainer"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 39k</span>
+              </span>
+              <h4>Portainer</h4>
+              <p data-i18n="localhosting.portainer.desc">
+                Container management UI for local Docker and Kubernetes.
+              </p>
+            </a>
+            <a
+              class="link-card"
+              href="https://github.com/nextcloud/server"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-top">
+                <span class="link-domain">github.com</span>
+                <span class="link-stars">★ 38k</span>
+              </span>
+              <h4>Nextcloud</h4>
+              <p data-i18n="localhosting.nextcloud.desc">
+                Private cloud for files, calendars and contacts.
+              </p>
+            </a>
+          </div>
+        </div>
+
+        <p class="section-note" data-i18n="localhosting.note">
+          Star counts rounded from GitHub (December 2026).
+        </p>
+      </section>
+
       <section class="section" id="contact" aria-labelledby="contact-title">
         <header class="section-head">
           <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
@@ -750,18 +1289,27 @@
         </header>
 
         <div class="contact-grid">
-          <a class="card card-link-card" href="mailto:Dev.station.313@protonmail.com">
+          <div class="card card-email">
             <span class="card-index">@</span>
             <h3 data-i18n="contact.emailTitle">Email</h3>
             <p class="card-desc" data-i18n="contact.emailDesc">
               For collaboration, questions and security reports
             </p>
-            <span class="card-link">
+            <a class="card-link" href="mailto:Dev.station.313@protonmail.com">
               <span>Dev.station.313@protonmail.com</span>
               <span aria-hidden="true">→</span>
-            </span>
-          </a>
-          <a class="card card-link-card" href="https://github.com/Dev313station" rel="noopener noreferrer">
+            </a>
+            <button
+              class="copy-btn"
+              type="button"
+              data-copy-email="Dev.station.313@protonmail.com"
+              aria-label="Copy email"
+              data-i18n-aria-label="contact.copyEmail"
+            >
+              <span data-i18n="contact.copyEmail">Copy email</span>
+            </button>
+          </div>
+          <a class="card card-link-card" href="https://github.com/Dev313station" target="_blank" rel="noopener noreferrer">
             <span class="card-index">GH</span>
             <h3>GitHub</h3>
             <p class="card-desc" data-i18n="contact.githubDesc">
@@ -775,7 +1323,7 @@
           <a
             class="card card-link-card"
             href="https://github.com/Dev313station?tab=repositories"
-            rel="noopener noreferrer"
+            target="_blank" rel="noopener noreferrer"
           >
             <span class="card-index">RE</span>
             <h3 data-i18n="contact.reposTitle">All repositories</h3>
@@ -804,16 +1352,58 @@
           <p>
             <span data-i18n="footer.theme">Theme inspired by Web Check by Alicia Sykes (MIT).</span>
           </p>
+          <p data-i18n="footer.updated">Last updated: 28 December 2026</p>
           <p class="footer-rights" data-i18n="footer.rights">© 2026 Dev313station</p>
         </div>
       </div>
       <p class="footer-fonts">
         Fonts: Hubot Sans &amp; PT Mono (SIL OFL), Noto Sans Arabic (SIL OFL) — bundled locally.
         Theme source:
-        <a href="https://github.com/lissy93/web-check" rel="noopener noreferrer">lissy93/web-check</a>
+        <a href="https://github.com/lissy93/web-check" target="_blank" rel="noopener noreferrer">lissy93/web-check</a>
         (MIT).
       </p>
     </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span data-i18n="contact.emailCopied">Email copied to clipboard</span>
+    </div>
+
+    <div
+      class="palette"
+      id="palette"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command palette"
+      data-i18n-aria-label="palette.open"
+    >
+      <div class="palette-panel">
+        <input
+          class="palette-input"
+          id="paletteInput"
+          type="search"
+          autocomplete="off"
+          placeholder="Jump to a section or search links…"
+          aria-label="Command palette"
+          data-i18n-placeholder="palette.placeholder"
+        />
+        <ul class="palette-list" id="paletteList" role="listbox"></ul>
+        <p class="palette-empty" id="paletteEmpty" data-i18n="palette.empty" hidden>No results</p>
+        <p class="palette-hint" data-i18n="palette.hint">
+          ↑↓ to move · Enter to open · Esc to close
+        </p>
+      </div>
+    </div>
+
+    <button
+      class="back-to-top"
+      id="backToTop"
+      type="button"
+      aria-label="Back to top"
+      data-i18n-aria-label="a11y.backToTop"
+    >
+      <span aria-hidden="true">↑</span>
+    </button>
 
     <script src="i18n.js" defer></script>
     <script src="site.js" defer></script>

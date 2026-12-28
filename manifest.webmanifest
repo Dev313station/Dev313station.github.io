@@ -1,0 +1,26 @@
+{
+  "name": "Dev313station",
+  "short_name": "Dev313station",
+  "description": "Open-source, local-first security and privacy tools for Linux, with curated links and self-hosted apps.",
+  "lang": "en",
+  "dir": "auto",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#111211",
+  "theme_color": "#d6fb41",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

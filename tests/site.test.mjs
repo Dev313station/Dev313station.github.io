@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -35,9 +35,26 @@ function attrValues(source, attr) {
   return found;
 }
 
+function anchorTags(source) {
+  return source.match(/<a\b[^>]*>/g) || [];
+}
+
+function section(id) {
+  return html.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?<\\/section>`))[0];
+}
+
+function assertExternalLinks(sectionHtml, name) {
+  for (const tag of anchorTags(sectionHtml)) {
+    const href = (tag.match(/href="([^"]+)"/) || [])[1] || '';
+    if (!/^https:\/\//.test(href)) continue;
+    assert.match(tag, /target="_blank"/, `${name}: missing target="_blank" for ${href}`);
+    assert.match(tag, /rel="noopener noreferrer"/, `${name}: missing rel for ${href}`);
+  }
+}
+
 test('index.html: English default, UTF-8, RTL-ready document', () => {
   assert.match(html, /^<!DOCTYPE html>/);
-  assert.match(html, /<html lang="en" dir="ltr"/);
+  assert.match(html, /<html lang="en" dir="ltr" data-theme="dark"/);
   assert.match(html, /<meta charset="UTF-8"/);
   assert.match(html, /<meta name="viewport"/);
   assert.match(read('favicon.svg'), /^<svg [^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
@@ -57,9 +74,9 @@ test('brand is consistently Dev313station everywhere', () => {
   assert.equal(dict.en['footer.rights'], '© 2026 Dev313station');
 });
 
-test('top bar: brand, five tabs in order and language toggle', () => {
+test('top bar: brand, seven tabs in order and controls', () => {
   const nav = html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
-  const order = ['projects', 'books', 'gallery', 'links', 'contact'];
+  const order = ['projects', 'books', 'gallery', 'links', 'awesome', 'localhosting', 'contact'];
   for (const id of order) {
     assert.match(nav, new RegExp(`href="#${id}"`), `missing nav link for #${id}`);
   }
@@ -67,9 +84,17 @@ test('top bar: brand, five tabs in order and language toggle', () => {
   assert.deepEqual([...positions].sort((a, b) => a - b), positions, 'nav tabs out of order');
   assert.equal(dict.en['nav.links'], 'Links');
   assert.match(dict.ar['nav.links'], /[\u0600-\u06FF]/);
+  assert.equal(dict.en['nav.awesome'], 'Awesome');
+  assert.match(dict.ar['nav.awesome'], /[\u0600-\u06FF]/);
+  assert.equal(dict.en['nav.localhosting'], 'Localhosting');
+  assert.match(dict.ar['nav.localhosting'], /[\u0600-\u06FF]/);
   assert.match(nav, /id="langToggle"/);
   assert.match(nav, /data-i18n-aria-label="nav\.langToggle"/);
   assert.match(nav, /data-i18n="nav\.langTarget"/);
+  assert.match(nav, /id="themeToggle"/);
+  assert.match(nav, /data-i18n-aria-label="nav\.theme"/);
+  assert.match(nav, /id="paletteButton"/);
+  assert.match(nav, /data-i18n-aria-label="palette\.open"/);
   assert.equal(dict.en['nav.langTarget'], 'العربية');
   assert.equal(dict.ar['nav.langTarget'], 'English');
   assert.equal(api.DEFAULT_LANG, 'en');
@@ -77,14 +102,13 @@ test('top bar: brand, five tabs in order and language toggle', () => {
   assert.equal(win.D313_I18N, dict);
 });
 
-test('every section and tab target exists', () => {
-  for (const id of ['projects', 'books', 'gallery', 'links', 'contact']) {
+test('every section and tab target exists in order', () => {
+  for (const id of ['projects', 'books', 'gallery', 'links', 'awesome', 'localhosting', 'contact']) {
     assert.match(html, new RegExp(`<section[^>]*id="${id}"`), `missing section #${id}`);
   }
-  const galleryAt = html.indexOf('id="gallery"');
-  const linksAt = html.indexOf('id="links"');
-  const contactAt = html.indexOf('id="contact"');
-  assert.ok(galleryAt < linksAt && linksAt < contactAt, 'links section must sit between gallery and contact');
+  const order = ['gallery', 'links', 'awesome', 'localhosting', 'contact'];
+  const positions = order.map((id) => html.indexOf(`id="${id}"`));
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions, 'sections out of order');
   assert.match(html, /<main id="main">/);
   const ids = attrValues(html, 'id');
   assert.equal(new Set(ids).size, ids.length, 'duplicate ids found');
@@ -100,7 +124,7 @@ test('i18n dictionaries: EN and AR have identical, non-empty keys', () => {
   const enKeys = Object.keys(dict.en).sort();
   const arKeys = Object.keys(dict.ar).sort();
   assert.deepEqual(arKeys, enKeys);
-  assert.ok(enKeys.length >= 40, 'expected a complete dictionary');
+  assert.ok(enKeys.length >= 120, 'expected a complete dictionary');
   for (const key of enKeys) {
     assert.equal(typeof dict.en[key], 'string');
     assert.equal(typeof dict.ar[key], 'string');
@@ -115,8 +139,10 @@ test('i18n dictionaries: EN and AR have identical, non-empty keys', () => {
 test('every data-i18n key in the markup is translated', () => {
   const keys = attrValues(html, 'data-i18n');
   const ariaKeys = attrValues(html, 'data-i18n-aria-label');
-  assert.ok(keys.length > 30, 'expected translatable markup');
-  for (const key of [...keys, ...ariaKeys]) {
+  const placeholderKeys = attrValues(html, 'data-i18n-placeholder');
+  assert.ok(keys.length > 60, 'expected translatable markup');
+  assert.ok(placeholderKeys.length >= 4, 'expected translated placeholders');
+  for (const key of [...keys, ...ariaKeys, ...placeholderKeys]) {
     assert.ok(key in dict.en, `missing EN key: ${key}`);
     assert.ok(key in dict.ar, `missing AR key: ${key}`);
   }
@@ -125,11 +151,14 @@ test('every data-i18n key in the markup is translated', () => {
   assert.equal(api.t('ar', 'does.not.exist'), 'does.not.exist');
   assert.equal(api.normalize('fr'), 'en');
   assert.equal(api.normalize('ar'), 'ar');
+  assert.match(i18nSource, /data-i18n-placeholder/);
 });
 
 test('language switch: pre-paint script, dir=rtl, persisted choice', () => {
   assert.match(html, /localStorage\.getItem\('dev313station\.lang'\)/);
   assert.match(html, /lang !== 'ar'/);
+  assert.match(html, /navigator\.language/);
+  assert.match(i18nSource, /navigator\.language/);
   assert.match(i18nSource, /html\.dir = next === 'ar' \? 'rtl' : 'ltr'/);
   assert.match(i18nSource, /localStorage\.setItem\(STORAGE_KEY, next\)/);
   assert.match(siteSource, /D313i18n\.toggle\(\)/);
@@ -165,6 +194,7 @@ test('local assets referenced by HTML and CSS exist', () => {
   assert.ok(files.has('i18n.js'));
   assert.ok(files.has('site.js'));
   assert.ok(files.has('favicon.svg'));
+  assert.ok(files.has('manifest.webmanifest'));
   for (const file of files) {
     assert.ok(existsSync(join(root, file)), `missing local asset: ${file}`);
   }
@@ -186,28 +216,36 @@ test('project cards: English names, links and unpublished Web Analysis', () => {
   assert.match(dict.en['projects.arabicNote'], /Arabic UI is supported inside each project/);
 });
 
-test('contact section exposes the email address as a mailto link', () => {
+test('contact section exposes the email address, mailto link and copy button', () => {
   const email = 'Dev.station.313@protonmail.com';
-  const contact = html.match(/<section[^>]*id="contact"[\s\S]*?<\/section>/)[0];
+  const contact = section('contact');
   assert.ok(contact.includes(`href="mailto:${email}"`), 'mailto link missing from contact section');
   assert.ok(contact.includes(`<span>${email}</span>`), 'visible email address missing');
   assert.match(contact, /data-i18n="contact\.emailTitle"/);
   assert.match(contact, /data-i18n="contact\.emailDesc"/);
+  assert.match(contact, new RegExp(`data-copy-email="${email.replace(/\./g, '\\.')}"`));
+  assert.match(contact, /data-i18n="contact\.copyEmail"/);
+  assert.match(html, /id="toast"/);
+  assert.match(html, /role="status"/);
+  assert.match(html, /data-i18n="contact\.emailCopied"/);
   assert.match(dict.en['contact.intro'], /email me directly/);
   assert.match(dict.ar['contact.intro'], /البريد الإلكتروني/);
   assert.equal(dict.en['contact.emailTitle'], 'Email');
   assert.match(dict.ar['contact.emailTitle'], /[\u0600-\u06FF]/);
+  assert.equal(dict.en['contact.emailCopied'], 'Email copied to clipboard');
+  assert.match(siteSource, /navigator\.clipboard/);
+  assert.match(siteSource, /data-copy-email/);
 });
 
 test('links section: curated external sites grouped in four categories', () => {
-  const links = html.match(/<section[^>]*id="links"[\s\S]*?<\/section>/)[0];
+  const links = section('links');
   const hrefs = attrValues(links, 'href');
   assert.ok(hrefs.length >= 25, `expected at least 25 curated links, got ${hrefs.length}`);
   assert.equal(new Set(hrefs).size, hrefs.length, 'duplicate link URLs');
   for (const href of hrefs) {
     assert.match(href, /^https:\/\//, `link must be https: ${href}`);
   }
-  assert.doesNotMatch(links, /target="_blank"/, 'external links keep plain navigation');
+  assertExternalLinks(links, 'links');
   const cards = links.match(/class="link-card"/g) || [];
   assert.equal(cards.length, hrefs.length, 'every link is a link-card');
   for (const [slug, key] of [
@@ -233,11 +271,9 @@ test('links section: curated external sites grouped in four categories', () => {
   }
   for (const repo of [
     'codecrafters-io/build-your-own-x',
-    'sindresorhus/awesome',
     'public-apis/public-apis',
     'freeCodeCamp/freeCodeCamp',
     'donnemartin/system-design-primer',
-    'awesome-selfhosted/awesome-selfhosted',
     'torvalds/linux',
   ]) {
     assert.ok(
@@ -249,10 +285,195 @@ test('links section: curated external sites grouped in four categories', () => {
   assert.ok(descKeys.length >= 25, 'each link card should have a translated description');
 });
 
+test('awesome section: curated awesome lists', () => {
+  const awesome = section('awesome');
+  const hrefs = attrValues(awesome, 'href');
+  assert.ok(hrefs.length >= 10, `expected at least 10 awesome lists, got ${hrefs.length}`);
+  assert.equal(new Set(hrefs).size, hrefs.length, 'duplicate awesome URLs');
+  for (const href of hrefs) {
+    assert.match(href, /^https:\/\//, `link must be https: ${href}`);
+  }
+  assertExternalLinks(awesome, 'awesome');
+  assert.equal((awesome.match(/class="link-card"/g) || []).length, hrefs.length);
+  for (const repo of [
+    'sindresorhus/awesome',
+    'vinta/awesome-python',
+    'trimstray/the-book-of-secret-knowledge',
+    'avelino/awesome-go',
+    'Hack-with-Github/Awesome-Hacking',
+    'enaqx/awesome-react',
+    'rust-unofficial/awesome-rust',
+  ]) {
+    assert.ok(hrefs.includes(`https://github.com/${repo}`), `missing awesome list ${repo}`);
+  }
+  assert.equal((awesome.match(/class="link-stars"/g) || []).length, hrefs.length, 'every card shows stars');
+  for (const key of ['awesome.eyebrow', 'awesome.title', 'awesome.intro', 'awesome.group', 'awesome.groupDesc', 'awesome.note']) {
+    assert.ok(dict.en[key] && dict.ar[key], `missing translation for ${key}`);
+  }
+  const descKeys = attrValues(awesome, 'data-i18n').filter((key) => key.endsWith('.desc'));
+  assert.ok(descKeys.length >= hrefs.length, 'each awesome card should have a translated description');
+});
+
+test('localhosting section: free self-hosted services run locally', () => {
+  const local = section('localhosting');
+  const hrefs = attrValues(local, 'href');
+  assert.ok(hrefs.length >= 14, `expected at least 14 self-hosted apps, got ${hrefs.length}`);
+  assert.equal(new Set(hrefs).size, hrefs.length, 'duplicate localhosting URLs');
+  for (const href of hrefs) {
+    assert.match(href, /^https:\/\//, `link must be https: ${href}`);
+  }
+  assertExternalLinks(local, 'localhosting');
+  assert.equal((local.match(/class="link-card"/g) || []).length, hrefs.length);
+  for (const repo of [
+    'awesome-selfhosted/awesome-selfhosted',
+    'open-webui/open-webui',
+    'immich-app/immich',
+    'louislam/uptime-kuma',
+    'coollabsio/coolify',
+    'dani-garcia/vaultwarden',
+    'pi-hole/pi-hole',
+    'jellyfin/jellyfin',
+    'go-gitea/gitea',
+    'paperless-ngx/paperless-ngx',
+    'nextcloud/server',
+    'home-assistant/core',
+    'Stirling-Tools/Stirling-PDF',
+    'n8n-io/n8n',
+  ]) {
+    assert.ok(hrefs.includes(`https://github.com/${repo}`), `missing self-hosted app ${repo}`);
+  }
+  assert.equal((local.match(/class="link-stars"/g) || []).length, hrefs.length, 'every card shows stars');
+  for (const key of [
+    'localhosting.eyebrow',
+    'localhosting.title',
+    'localhosting.intro',
+    'localhosting.group',
+    'localhosting.groupDesc',
+    'localhosting.note',
+  ]) {
+    assert.ok(dict.en[key] && dict.ar[key], `missing translation for ${key}`);
+  }
+  const descKeys = attrValues(local, 'data-i18n').filter((key) => key.endsWith('.desc'));
+  assert.ok(descKeys.length >= hrefs.length, 'each localhosting card should have a translated description');
+});
+
+test('no duplicate curated links across the three link sections', () => {
+  const hrefs = ['links', 'awesome', 'localhosting'].flatMap((id) => attrValues(section(id), 'href'));
+  assert.equal(new Set(hrefs).size, hrefs.length, 'duplicate link URLs across sections');
+});
+
+test('every external link opens in a new tab; internal links and mailto stay', () => {
+  let external = 0;
+  for (const tag of anchorTags(html)) {
+    const href = (tag.match(/href="([^"]+)"/) || [])[1] || '';
+    if (/^https:\/\//.test(href)) {
+      external++;
+      assert.match(tag, /target="_blank"/, `external link missing target="_blank": ${href}`);
+      assert.match(tag, /rel="noopener noreferrer"/, `external link missing rel: ${href}`);
+    } else if (/^(#|mailto:)/.test(href)) {
+      assert.doesNotMatch(tag, /target="_blank"/, `internal link must stay in tab: ${href}`);
+    }
+  }
+  assert.ok(external >= 45, `expected many external links, got ${external}`);
+});
+
+test('filter controls: instant search in every link section', () => {
+  for (const id of ['links', 'awesome', 'localhosting']) {
+    const sec = section(id);
+    assert.match(sec, /data-filter-input/, `${id} missing filter input`);
+    assert.match(sec, /data-i18n-placeholder="links\.filterPlaceholder"/, `${id} missing placeholder`);
+    assert.match(sec, /data-i18n-aria-label="links\.filterLabel"/, `${id} missing aria label`);
+    assert.match(sec, /class="filter-empty"/, `${id} missing empty state`);
+  }
+  assert.ok(dict.en['links.filterPlaceholder'] && dict.ar['links.filterPlaceholder']);
+  assert.ok(dict.en['links.filterLabel'] && dict.ar['links.filterLabel']);
+  assert.ok(dict.en['links.filterEmpty'] && dict.ar['links.filterEmpty']);
+  assert.match(siteSource, /initFilters/);
+  assert.match(siteSource, /data-filter-input/);
+});
+
+test('theme toggle: light and dark with persisted choice', () => {
+  assert.match(html, /data-theme="dark"/);
+  assert.match(html, /dev313station\.theme/);
+  assert.match(css, /html\[data-theme='light'\]/);
+  assert.match(css, /color-scheme:\s*light/);
+  assert.ok(dict.en['nav.theme'] && dict.ar['nav.theme']);
+  assert.match(siteSource, /initTheme/);
+  assert.match(siteSource, /dev313station\.theme/);
+});
+
+test('command palette: Ctrl+K dialog with keyboard controls', () => {
+  assert.match(html, /id="palette"/);
+  assert.match(html, /aria-modal="true"/);
+  assert.match(html, /id="paletteInput"/);
+  assert.match(html, /id="paletteList"/);
+  assert.match(html, /id="paletteButton"/);
+  assert.match(html, /data-i18n-placeholder="palette\.placeholder"/);
+  for (const key of ['palette.placeholder', 'palette.empty', 'palette.hint', 'palette.open']) {
+    assert.ok(dict.en[key] && dict.ar[key], `missing ${key}`);
+  }
+  for (const hook of ['initPalette', 'ArrowDown', 'ArrowUp', 'Escape', 'ctrlKey', 'metaKey']) {
+    assert.ok(siteSource.includes(hook), `palette script missing ${hook}`);
+  }
+});
+
+test('scroll progress, back-to-top, language detection, stats and updated date', () => {
+  assert.match(html, /id="scrollProgress"/);
+  assert.match(html, /id="backToTop"/);
+  assert.match(html, /data-i18n-aria-label="a11y\.backToTop"/);
+  assert.match(siteSource, /initScrollProgress/);
+  assert.match(siteSource, /initBackToTop/);
+  assert.match(html, /data-i18n="hero\.stat4Label"/);
+  assert.match(html, /data-i18n="hero\.stat4Value"/);
+  const totalLinks = (html.match(/class="link-card"/g) || []).length;
+  assert.equal(dict.en['hero.stat4Value'], String(totalLinks));
+  assert.equal(dict.ar['hero.stat4Value'], String(totalLinks));
+  assert.match(html, /data-i18n="footer\.updated"/);
+  assert.match(dict.en['footer.updated'], /2026/);
+  assert.match(dict.ar['footer.updated'], /[\u0600-\u06FF]/);
+});
+
+test('PWA: manifest, icons and offline service worker', () => {
+  assert.match(html, /<link rel="manifest" href="manifest\.webmanifest"/);
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  assert.equal(manifest.short_name, 'Dev313station');
+  assert.equal(manifest.display, 'standalone');
+  assert.equal(manifest.start_url, '/');
+  assert.ok(manifest.icons.some((icon) => icon.sizes === '192x192'));
+  assert.ok(manifest.icons.some((icon) => icon.sizes === '512x512'));
+  for (const icon of manifest.icons) {
+    assert.ok(existsSync(join(root, icon.src)), `missing icon ${icon.src}`);
+  }
+  assert.ok(existsSync(join(root, 'sw.js')));
+  const sw = read('sw.js');
+  assert.match(sw, /caches\.open/);
+  assert.match(sw, /addEventListener\('fetch'/);
+  assert.match(siteSource, /serviceWorker\.register\(/);
+  assert.match(siteSource, /initServiceWorker/);
+});
+
+test('SEO: Open Graph image, structured data, sitemap and robots', () => {
+  assert.match(
+    html,
+    /property="og:image" content="https:\/\/dev313station\.github\.io\/og-image\.png"/,
+  );
+  assert.match(html, /property="og:url" content="https:\/\/dev313station\.github\.io\/"/);
+  assert.match(html, /name="twitter:card" content="summary_large_image"/);
+  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ld, 'JSON-LD script missing');
+  assert.doesNotThrow(() => JSON.parse(ld[1]), 'JSON-LD must be valid JSON');
+  assert.ok(existsSync(join(root, 'og-image.png')));
+  assert.ok(statSync(join(root, 'og-image.png')).size > 5000, 'og-image.png looks empty');
+  const sitemap = read('sitemap.xml');
+  assert.match(sitemap, /<loc>https:\/\/dev313station\.github\.io\/<\/loc>/);
+  const robots = read('robots.txt');
+  assert.match(robots, /Sitemap: https:\/\/dev313station\.github\.io\/sitemap\.xml/);
+});
+
 test('books and gallery hold visible placeholders', () => {
-  const books = html.match(/<section[^>]*id="books"[\s\S]*?<\/section>/)[0];
+  const books = section('books');
   assert.equal((books.match(/data-i18n="books\.placeholderTitle"/g) || []).length, 3);
-  const gallery = html.match(/<section[^>]*id="gallery"[\s\S]*?<\/section>/)[0];
+  const gallery = section('gallery');
   assert.equal((gallery.match(/class="gallery-tile"/g) || []).length, 6);
 });
 
@@ -289,7 +510,20 @@ test('footer credits the Web Check theme (MIT)', () => {
 test('scripts are syntactically valid and site.js wires the UI', () => {
   assert.doesNotThrow(() => new Function(i18nSource));
   assert.doesNotThrow(() => new Function(siteSource));
-  for (const hook of ['initHeader', 'initMenu', 'initTabs', 'initLangToggle', 'initMeteors']) {
+  for (const hook of [
+    'initHeader',
+    'initMenu',
+    'initTabs',
+    'initLangToggle',
+    'initMeteors',
+    'initFilters',
+    'initTheme',
+    'initPalette',
+    'initCopyEmail',
+    'initScrollProgress',
+    'initBackToTop',
+    'initServiceWorker',
+  ]) {
     assert.ok(siteSource.includes(hook), `missing ${hook}`);
   }
   assert.match(siteSource, /aria-expanded/);
