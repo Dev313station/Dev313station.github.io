@@ -215,6 +215,7 @@ test('RTL and Arabic typography are handled in CSS', () => {
     assert.ok(css.includes(logical), `expected logical property ${logical}`);
   }
   assert.match(css, /text-align:\s*start/);
+  assert.match(css, /scaleX\(-1\)/, 'card arrows should flip in RTL');
 });
 
 test('footer credits the Web Check theme (MIT)', () => {

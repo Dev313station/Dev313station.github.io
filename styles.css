@@ -919,6 +919,10 @@ html[lang='ar'] .card h3 {
   text-decoration: underline;
 }
 
+html[lang='ar'] .card-link > span[aria-hidden='true'] {
+  transform: scaleX(-1);
+}
+
 .card-soon {
   border-style: dashed;
 }
