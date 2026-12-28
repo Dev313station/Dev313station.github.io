@@ -29,6 +29,7 @@
         'Open-source, local-first projects for Linux and cybersecurity — English and Arabic interfaces, with nothing sent to any server.',
       'hero.ctaProjects': 'Explore projects',
       'hero.ctaGithub': 'View on GitHub',
+      'hero.ctaShare': 'Share',
       'hero.stat1Label': 'Projects',
       'hero.stat1Value': '3',
       'hero.stat2Label': 'Interfaces',
@@ -196,6 +197,32 @@
       'palette.placeholder': 'Jump to a section or search links…',
       'palette.empty': 'No results',
       'palette.hint': '↑↓ to move · Enter to open · Esc to close',
+      'palette.recent': 'Recent',
+      'palette.share': 'Share this page',
+      'palette.qr': 'Show QR code',
+      'palette.print': 'Print / save as PDF',
+      'palette.density': 'Toggle compact view',
+
+      'fav.add': 'Add to favorites',
+      'fav.remove': 'Remove from favorites',
+      'fav.filter': 'Favorites only',
+
+      'share.copied': 'Link copied to clipboard',
+      'share.qrTitle': 'Scan to open this page',
+      'share.copyLink': 'Copy link',
+      'share.close': 'Close',
+
+      'notfound.eyebrow': 'Error 404',
+      'notfound.title': 'This page does not exist',
+      'notfound.desc':
+        'The link may be broken or the page may have moved. Search the curated links or jump to a section below.',
+      'notfound.search': 'Search',
+      'notfound.searchPlaceholder': 'Search links by name or topic…',
+      'notfound.home': 'Back to home',
+      'notfound.links': 'Browse curated links',
+      'notfound.awesome': 'Awesome lists',
+      'notfound.localhosting': 'Self-hosted apps',
+      'notfound.contact': 'Contact',
     },
     ar: {
       'a11y.skip': 'تجاوز إلى المحتوى',
@@ -220,6 +247,7 @@
         'مشاريع مفتوحة المصدر تعمل محلياً في Linux والأمن السيبراني — بواجهات إنجليزية وعربية، وبلا إرسال أي شيء إلى أي خادم.',
       'hero.ctaProjects': 'استعرض المشاريع',
       'hero.ctaGithub': 'عرض على GitHub',
+      'hero.ctaShare': 'مشاركة',
       'hero.stat1Label': 'مشاريع',
       'hero.stat1Value': '3',
       'hero.stat2Label': 'الواجهات',
@@ -381,6 +409,32 @@
       'palette.placeholder': 'انتقل إلى قسم أو ابحث في الروابط…',
       'palette.empty': 'لا نتائج',
       'palette.hint': '↑↓ للتنقل · Enter للفتح · Esc للإغلاق',
+      'palette.recent': 'الأخيرة',
+      'palette.share': 'مشاركة هذه الصفحة',
+      'palette.qr': 'عرض رمز QR',
+      'palette.print': 'طباعة / حفظ PDF',
+      'palette.density': 'تبديل العرض المضغوط',
+
+      'fav.add': 'أضف إلى المفضلة',
+      'fav.remove': 'إزالة من المفضلة',
+      'fav.filter': 'المفضلة فقط',
+
+      'share.copied': 'تم نسخ الرابط إلى الحافظة',
+      'share.qrTitle': 'امسح الرمز لفتح الصفحة',
+      'share.copyLink': 'نسخ الرابط',
+      'share.close': 'إغلاق',
+
+      'notfound.eyebrow': 'خطأ 404',
+      'notfound.title': 'هذه الصفحة غير موجودة',
+      'notfound.desc':
+        'قد يكون الرابط معطوباً أو نُقلت الصفحة. ابحث في الروابط المختارة أو انتقل إلى أحد الأقسام أدناه.',
+      'notfound.search': 'بحث',
+      'notfound.searchPlaceholder': 'ابحث في الروابط بالاسم أو الموضوع…',
+      'notfound.home': 'العودة إلى الرئيسية',
+      'notfound.links': 'استعرض الروابط المختارة',
+      'notfound.awesome': 'قوائم Awesome',
+      'notfound.localhosting': 'تطبيقات الاستضافة الذاتية',
+      'notfound.contact': 'التواصل',
     },
   };
 
@@ -443,11 +497,22 @@
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch (e) {}
+    try {
+      if (typeof window !== 'undefined' && window.history && window.history.replaceState) {
+        var url = new URL(window.location.href);
+        url.searchParams.set('lang', next);
+        window.history.replaceState(null, '', url.toString());
+      }
+    } catch (e) {}
     return next;
   }
 
   function getLang() {
     if (typeof document === 'undefined') return DEFAULT_LANG;
+    try {
+      var fromUrl = new URLSearchParams(window.location.search).get('lang');
+      if (fromUrl === 'ar' || fromUrl === 'en') return fromUrl;
+    } catch (e) {}
     try {
       var stored = localStorage.getItem(STORAGE_KEY);
       if (stored === 'ar' || stored === 'en') return stored;

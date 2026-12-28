@@ -178,7 +178,7 @@ test('language switch: pre-paint script, dir=rtl, persisted choice', () => {
 
 test('no external resources or trackers (self-contained page)', () => {
   assert.doesNotMatch(html, /<script[^>]+src="https?:/);
-  assert.doesNotMatch(html, /<link[^>]+href="https?:/);
+  assert.doesNotMatch(html, /<link(?![^>]*\brel="alternate")[^>]+href="https?:/);
   assert.doesNotMatch(html, /<img[^>]+src="https?:/);
   assert.doesNotMatch(html, /@import/);
   assert.doesNotMatch(html, /fonts\.googleapis|cdn\.|unpkg|jsdelivr|plausible|analytics/i);
@@ -517,6 +517,109 @@ test('footer credits the Web Check theme (MIT)', () => {
   assert.match(html, /href="https:\/\/github\.com\/lissy93\/web-check"/);
   assert.match(readme, /lissy93\/web-check/);
   assert.match(readme, /MIT/);
+});
+
+test('J: command palette supports > commands, @ sections and recent history', () => {
+  assert.match(siteSource, /dev313station\.palette\.recent/);
+  assert.match(siteSource, /startsWith\('>'\)/);
+  assert.match(siteSource, /startsWith\('@'\)/);
+  for (const key of ['palette.recent', 'palette.share', 'palette.print', 'palette.density', 'palette.qr']) {
+    assert.ok(dict.en[key] && dict.ar[key], `missing ${key}`);
+  }
+});
+
+test('K: share button, QR dialog and local QR asset', () => {
+  assert.match(html, /id="shareButton"/);
+  assert.match(html, /data-i18n="hero\.ctaShare"/);
+  assert.match(html, /id="qrDialog"/);
+  assert.match(html, /id="qrDialog"[^>]*aria-modal="true"|aria-modal="true"[^>]*id="qrDialog"/);
+  assert.match(html, /id="qrCopyLink"/);
+  assert.match(html, /id="qrClose"/);
+  assert.match(html, /<img[^>]+src="assets\/qr-home\.png"/);
+  assert.ok(existsSync(join(root, 'assets/qr-home.png')));
+  assert.ok(statSync(join(root, 'assets/qr-home.png')).size > 1000, 'qr image looks empty');
+  assert.match(siteSource, /navigator\.share/);
+  assert.match(siteSource, /qrDialog/);
+  assert.match(css, /\.qr-panel\s*\{/);
+  for (const key of ['hero.ctaShare', 'share.copied', 'share.qrTitle', 'share.copyLink', 'share.close']) {
+    assert.ok(dict.en[key] && dict.ar[key], `missing ${key}`);
+  }
+});
+
+test('L: favorites star per card, filters and favorites-only toggle', () => {
+  assert.match(siteSource, /dev313station\.favorites/);
+  assert.match(siteSource, /data-fav/);
+  assert.match(css, /\.fav-btn\s*\{/);
+  assert.match(css, /\.link-item\s*\{/);
+  assert.match(css, /\.fav-filter\s*\{/);
+  for (const id of ['links', 'awesome', 'localhosting']) {
+    const sec = section(id);
+    assert.match(sec, /data-fav-filter/, `${id} missing favorites toggle`);
+    assert.match(sec, /data-i18n="fav\.filter"/, `${id} missing favorites label`);
+  }
+  for (const key of ['fav.add', 'fav.remove', 'fav.filter']) {
+    assert.ok(dict.en[key] && dict.ar[key], `missing ${key}`);
+  }
+});
+
+test('M: 404 page uses the theme, search and bilingual keys; ?q= drives the filter', () => {
+  const notFound = read('404.html');
+  assert.match(notFound, /^<!DOCTYPE html>/);
+  assert.match(notFound, /href="styles\.css"/);
+  assert.match(notFound, /src="i18n\.js"/);
+  assert.match(notFound, /data-i18n="notfound\.title"/);
+  assert.match(notFound, /action="\/"/);
+  assert.match(notFound, /name="q"/);
+  assert.match(notFound, /href="\/#links"/);
+  assert.match(css, /\.nf-page\s*\{/);
+  assert.match(siteSource, /URLSearchParams/);
+  for (const key of [
+    'notfound.eyebrow',
+    'notfound.title',
+    'notfound.desc',
+    'notfound.search',
+    'notfound.home',
+    'notfound.links',
+  ]) {
+    assert.ok(dict.en[key] && dict.ar[key], `missing ${key}`);
+    assert.match(notFound, new RegExp(`data-i18n="${key.replace('.', '\\.')}"`), `missing ${key} markup`);
+  }
+});
+
+test('N: link checker script and scheduled GitHub Actions workflow', () => {
+  assert.ok(existsSync(join(root, 'scripts/check-links.mjs')));
+  const script = read('scripts/check-links.mjs');
+  assert.match(script, /index\.html/);
+  assert.match(script, /fetch\(/);
+  assert.match(script, /process\.exitCode/);
+  const workflow = read('.github/workflows/link-check.yml');
+  assert.match(workflow, /node scripts\/check-links\.mjs/);
+  assert.match(workflow, /schedule:/);
+  assert.match(workflow, /workflow_dispatch:/);
+});
+
+test('O: print stylesheet and print action', () => {
+  assert.match(css, /@media print\s*\{/);
+  assert.match(css, /@media print[\s\S]*\.site-header/);
+  assert.match(siteSource, /window\.print\(/);
+  assert.ok(dict.en['palette.print'] && dict.ar['palette.print']);
+});
+
+test('P: compact view mode with persisted preference', () => {
+  assert.match(css, /data-density='compact'/);
+  assert.match(siteSource, /dev313station\.density/);
+  assert.match(siteSource, /dataset\.density/);
+  assert.ok(dict.en['palette.density'] && dict.ar['palette.density']);
+});
+
+test('Q: shareable language via ?lang= and hreflang alternates', () => {
+  assert.match(html, /hreflang="en"/);
+  assert.match(html, /hreflang="ar"/);
+  assert.match(html, /hreflang="x-default"/);
+  assert.match(html, /rel="alternate"[^>]*href="https:\/\/dev313station\.github\.io\/\?lang=ar"/);
+  assert.match(i18nSource, /URLSearchParams/);
+  assert.match(i18nSource, /get\('lang'\)/);
+  assert.match(html, /location\.search/);
 });
 
 test('scripts are syntactically valid and site.js wires the UI', () => {

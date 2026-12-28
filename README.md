@@ -18,7 +18,11 @@ Live at: https://dev313station.github.io
 | `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` | PWA support: installable app metadata and an offline cache-first service worker |
 | `og-image.png` | 1200×630 social preview image (Open Graph / Twitter card) |
 | `robots.txt`, `sitemap.xml` | Search-engine metadata |
-| `tests/site.test.mjs` | Node tests: i18n key parity, 7 tabs, external-link policy, link sections and uniqueness, filters, theme, palette, PWA, SEO, no external resources, RTL, project cards |
+| `tests/site.test.mjs` | Node tests: i18n key parity, 7 tabs, external-link policy, link sections and uniqueness, filters, theme, palette, favorites, share/QR, 404, print, compact view, link checker, `?lang=`, PWA, SEO, no external resources, RTL, project cards |
+| `404.html` | Custom not-found page (same theme, bilingual, searches the site via `/?q=`) |
+| `assets/qr-home.png` | Local QR code for https://dev313station.github.io/ (shown by the share dialog) |
+| `scripts/check-links.mjs` | Node link checker for every external URL in `index.html` (fails loudly on dead links) |
+| `.github/workflows/link-check.yml` | Weekly + manual GitHub Actions run of `node scripts/check-links.mjs` |
 
 ## Features
 
@@ -28,7 +32,23 @@ Live at: https://dev313station.github.io
   anchors and `mailto:` links stay in the current tab.
 - **Light / dark theme** toggle (`localStorage` key `dev313station.theme`).
 - **Command palette** with `Ctrl+K` / `⌘K`: jump to sections, open links, toggle theme or language,
-  copy the email address (arrow keys + Enter/Esc supported).
+  copy the email address (arrow keys + Enter/Esc supported). Type `>` for commands only (theme,
+  language, share, QR, print, compact view), `@` for sections only; the palette remembers the last
+  links you opened (`dev313station.palette.recent`).
+- **Share button + QR dialog** in the hero: uses the Web Share API when available, otherwise opens a
+  local QR code with a copy-link button.
+- **Personal favorites**: a star on every link card (`dev313station.favorites` in `localStorage`)
+  plus a "Favorites only" toggle in each of the three link sections.
+- **Compact view** (`dev313station.density`): smaller cards with one-line descriptions, toggled from
+  the palette.
+- **Print / PDF** stylesheet: hides navigation and controls, prints cards with their full URLs
+  (also available from the palette).
+- **Shareable language**: `?lang=ar` / `?lang=en` plus `hreflang` alternates; switching language
+  updates the query string.
+- **Custom 404 page** with the same theme, a search form (`/?q=…`) and quick links to sections; the
+  home page applies `?q=` to all three link filters.
+- **Link checker** (`node scripts/check-links.mjs`) scans `index.html` and exits non-zero on real
+  failures; GitHub Actions runs it weekly and on demand.
 - **Copy email** button on the contact card with a toast confirmation.
 - Scroll progress bar, back-to-top button, hero link counter and a "last updated" line in the footer.
 
@@ -46,6 +66,7 @@ Live at: https://dev313station.github.io
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 node --test tests/site.test.mjs
+node scripts/check-links.mjs
 ```
 
 ## Publishing

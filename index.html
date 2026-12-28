@@ -35,6 +35,9 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="alternate" hreflang="en" href="https://dev313station.github.io/" />
+    <link rel="alternate" hreflang="ar" href="https://dev313station.github.io/?lang=ar" />
+    <link rel="alternate" hreflang="x-default" href="https://dev313station.github.io/" />
     <link rel="stylesheet" href="styles.css" />
     <script type="application/ld+json">
       {
@@ -55,6 +58,8 @@
       (function () {
         try {
           var lang = localStorage.getItem('dev313station.lang');
+          var urlLang = new URLSearchParams(window.location.search).get('lang');
+          if (urlLang === 'ar' || urlLang === 'en') lang = urlLang;
           if (lang !== 'ar' && lang !== 'en') {
             var browser = navigator.language || '';
             lang = browser.toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
@@ -63,6 +68,8 @@
           document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
           var theme = localStorage.getItem('dev313station.theme');
           if (theme === 'light') document.documentElement.dataset.theme = 'light';
+          var density = localStorage.getItem('dev313station.density');
+          if (density === 'compact') document.documentElement.dataset.density = 'compact';
         } catch (e) {}
       })();
     </script>
@@ -236,6 +243,10 @@
               data-i18n="hero.ctaGithub"
               >View on GitHub</a
             >
+            <button class="btn btn-ghost hero-share" id="shareButton" type="button">
+              <span aria-hidden="true">⇪</span>
+              <span data-i18n="hero.ctaShare">Share</span>
+            </button>
           </div>
 
           <dl class="hero-stats">
@@ -484,6 +495,10 @@
             data-i18n-placeholder="links.filterPlaceholder"
             data-i18n-aria-label="links.filterLabel"
           />
+          <button class="fav-filter" type="button" data-fav-filter aria-pressed="false">
+            <span aria-hidden="true">★</span>
+            <span data-i18n="fav.filter">Favorites only</span>
+          </button>
         </div>
         <p class="filter-empty" data-i18n="links.filterEmpty" hidden>No links match your filter.</p>
 
@@ -839,6 +854,10 @@
             data-i18n-placeholder="links.filterPlaceholder"
             data-i18n-aria-label="links.filterLabel"
           />
+          <button class="fav-filter" type="button" data-fav-filter aria-pressed="false">
+            <span aria-hidden="true">★</span>
+            <span data-i18n="fav.filter">Favorites only</span>
+          </button>
         </div>
         <p class="filter-empty" data-i18n="links.filterEmpty" hidden>No links match your filter.</p>
 
@@ -1042,6 +1061,10 @@
             data-i18n-placeholder="links.filterPlaceholder"
             data-i18n-aria-label="links.filterLabel"
           />
+          <button class="fav-filter" type="button" data-fav-filter aria-pressed="false">
+            <span aria-hidden="true">★</span>
+            <span data-i18n="fav.filter">Favorites only</span>
+          </button>
         </div>
         <p class="filter-empty" data-i18n="links.filterEmpty" hidden>No links match your filter.</p>
 
@@ -1408,6 +1431,33 @@
         <p class="palette-hint" data-i18n="palette.hint">
           ↑↓ to move · Enter to open · Esc to close
         </p>
+      </div>
+    </div>
+
+    <div
+      class="qr"
+      id="qrDialog"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="qrTitle"
+    >
+      <div class="qr-panel">
+        <h2 class="qr-title" id="qrTitle" data-i18n="share.qrTitle">Scan to open this page</h2>
+        <img
+          class="qr-image"
+          src="assets/qr-home.png"
+          alt="QR code for https://dev313station.github.io/"
+          width="220"
+          height="220"
+        />
+        <p class="qr-url">https://dev313station.github.io/</p>
+        <div class="qr-actions">
+          <button class="btn btn-primary" id="qrCopyLink" type="button" data-i18n="share.copyLink">
+            Copy link
+          </button>
+          <button class="btn btn-ghost" id="qrClose" type="button" data-i18n="share.close">Close</button>
+        </div>
       </div>
     </div>
 

@@ -1,8 +1,9 @@
 /* Dev313station service worker — offline shell for the static page. */
-var CACHE_NAME = 'dev313station-v1';
+var CACHE_NAME = 'dev313station-v2';
 var ASSETS = [
   '/',
   'index.html',
+  '404.html',
   'styles.css',
   'i18n.js',
   'site.js',
@@ -11,6 +12,7 @@ var ASSETS = [
   'icon-192.png',
   'icon-512.png',
   'og-image.png',
+  'assets/qr-home.png',
   'assets/fonts/HubotSans-Regular.woff2',
   'assets/fonts/HubotSans-Italic.woff2',
   'assets/fonts/HubotSans-SemiBold.woff2',

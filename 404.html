@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <base href="/" />
+    <title>404 — Dev313station</title>
+    <meta name="description" content="Page not found — Dev313station" />
+    <meta name="theme-color" content="#d6fb41" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        try {
+          var lang = localStorage.getItem('dev313station.lang');
+          if (lang !== 'ar' && lang !== 'en') {
+            var browser = navigator.language || '';
+            lang = browser.toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+          }
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+          var theme = localStorage.getItem('dev313station.theme');
+          if (theme === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true">
+      <svg class="bg-dots" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="nf-dot-pattern" width="32" height="32" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="2" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#nf-dot-pattern)" />
+      </svg>
+      <div class="bg-vignette"></div>
+    </div>
+
+    <main class="nf-page" id="main">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <p class="eyebrow pill" data-i18n="notfound.eyebrow">Error 404</p>
+      <h1 class="nf-title" data-i18n="notfound.title">This page does not exist</h1>
+      <p class="nf-desc" data-i18n="notfound.desc">
+        The link may be broken or the page may have moved. Search the curated links or jump to a
+        section below.
+      </p>
+
+      <form class="nf-form" action="/" method="get" role="search">
+        <input
+          class="filter-input nf-input"
+          type="search"
+          name="q"
+          placeholder="Search links by name or topic…"
+          aria-label="Search the site"
+          data-i18n-placeholder="notfound.searchPlaceholder"
+          data-i18n-aria-label="notfound.search"
+        />
+        <button class="btn btn-primary" type="submit" data-i18n="notfound.search">Search</button>
+      </form>
+
+      <nav class="nf-links" aria-label="Helpful links">
+        <a class="btn btn-ghost" href="/" data-i18n="notfound.home">Back to home</a>
+        <a class="btn btn-ghost" href="/#links" data-i18n="notfound.links">Browse curated links</a>
+        <a class="btn btn-ghost" href="/#awesome" data-i18n="notfound.awesome">Awesome lists</a>
+        <a class="btn btn-ghost" href="/#localhosting" data-i18n="notfound.localhosting"
+          >Self-hosted apps</a
+        >
+        <a class="btn btn-ghost" href="/#contact" data-i18n="notfound.contact">Contact</a>
+      </nav>
+    </main>
+
+    <script src="i18n.js" defer></script>
+  </body>
+</html>
