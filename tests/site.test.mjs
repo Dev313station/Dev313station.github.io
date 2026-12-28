@@ -57,11 +57,16 @@ test('brand is consistently Dev313station everywhere', () => {
   assert.equal(dict.en['footer.rights'], '© 2026 Dev313station');
 });
 
-test('top bar: brand, four tabs and language toggle', () => {
+test('top bar: brand, five tabs in order and language toggle', () => {
   const nav = html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
-  for (const id of ['projects', 'books', 'gallery', 'contact']) {
+  const order = ['projects', 'books', 'gallery', 'links', 'contact'];
+  for (const id of order) {
     assert.match(nav, new RegExp(`href="#${id}"`), `missing nav link for #${id}`);
   }
+  const positions = order.map((id) => nav.indexOf(`href="#${id}"`));
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions, 'nav tabs out of order');
+  assert.equal(dict.en['nav.links'], 'Links');
+  assert.match(dict.ar['nav.links'], /[\u0600-\u06FF]/);
   assert.match(nav, /id="langToggle"/);
   assert.match(nav, /data-i18n-aria-label="nav\.langToggle"/);
   assert.match(nav, /data-i18n="nav\.langTarget"/);
@@ -73,9 +78,13 @@ test('top bar: brand, four tabs and language toggle', () => {
 });
 
 test('every section and tab target exists', () => {
-  for (const id of ['projects', 'books', 'gallery', 'contact']) {
+  for (const id of ['projects', 'books', 'gallery', 'links', 'contact']) {
     assert.match(html, new RegExp(`<section[^>]*id="${id}"`), `missing section #${id}`);
   }
+  const galleryAt = html.indexOf('id="gallery"');
+  const linksAt = html.indexOf('id="links"');
+  const contactAt = html.indexOf('id="contact"');
+  assert.ok(galleryAt < linksAt && linksAt < contactAt, 'links section must sit between gallery and contact');
   assert.match(html, /<main id="main">/);
   const ids = attrValues(html, 'id');
   assert.equal(new Set(ids).size, ids.length, 'duplicate ids found');
@@ -188,6 +197,56 @@ test('contact section exposes the email address as a mailto link', () => {
   assert.match(dict.ar['contact.intro'], /البريد الإلكتروني/);
   assert.equal(dict.en['contact.emailTitle'], 'Email');
   assert.match(dict.ar['contact.emailTitle'], /[\u0600-\u06FF]/);
+});
+
+test('links section: curated external sites grouped in four categories', () => {
+  const links = html.match(/<section[^>]*id="links"[\s\S]*?<\/section>/)[0];
+  const hrefs = attrValues(links, 'href');
+  assert.ok(hrefs.length >= 25, `expected at least 25 curated links, got ${hrefs.length}`);
+  assert.equal(new Set(hrefs).size, hrefs.length, 'duplicate link URLs');
+  for (const href of hrefs) {
+    assert.match(href, /^https:\/\//, `link must be https: ${href}`);
+  }
+  assert.doesNotMatch(links, /target="_blank"/, 'external links keep plain navigation');
+  const cards = links.match(/class="link-card"/g) || [];
+  assert.equal(cards.length, hrefs.length, 'every link is a link-card');
+  for (const [slug, key] of [
+    ['openSource', 'links.openSource'],
+    ['ai', 'links.ai'],
+    ['security', 'links.security'],
+    ['github', 'links.github'],
+  ]) {
+    assert.match(links, new RegExp(`data-i18n="${key.replace('.', '\\.')}"`), `missing group ${slug}`);
+    assert.ok(dict.en[key] && dict.ar[key], `missing translation for ${key}`);
+  }
+  for (const domain of [
+    'https://distrowatch.com/',
+    'https://openrouter.ai/',
+    'https://huggingface.co/',
+    'https://thehackernews.com/',
+    'https://git.hiwiki.org/en',
+    'https://owasp.org/',
+    'https://attack.mitre.org/',
+    'https://nvd.nist.gov/',
+  ]) {
+    assert.ok(hrefs.includes(domain), `missing curated site ${domain}`);
+  }
+  for (const repo of [
+    'codecrafters-io/build-your-own-x',
+    'sindresorhus/awesome',
+    'public-apis/public-apis',
+    'freeCodeCamp/freeCodeCamp',
+    'donnemartin/system-design-primer',
+    'awesome-selfhosted/awesome-selfhosted',
+    'torvalds/linux',
+  ]) {
+    assert.ok(
+      hrefs.includes(`https://github.com/${repo}`),
+      `missing starred repository ${repo}`,
+    );
+  }
+  const descKeys = attrValues(links, 'data-i18n').filter((key) => key.endsWith('.desc'));
+  assert.ok(descKeys.length >= 25, 'each link card should have a translated description');
 });
 
 test('books and gallery hold visible placeholders', () => {

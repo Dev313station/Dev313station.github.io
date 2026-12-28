@@ -9,7 +9,7 @@ Live at: https://dev313station.github.io
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The whole page: top bar (Projects · Books · Gallery · Contact + EN/AR toggle), hero, sections, footer |
+| `index.html` | The whole page: top bar (Projects · Books · Gallery · Links · Contact + EN/AR toggle), hero, sections, footer |
 | `styles.css` | Theme adapted from Web Check (dark `#111211`, lime `#d6fb41`, dot grid, meteors, 3D layer stack), RTL rules |
 | `i18n.js` | EN/AR dictionaries, `data-i18n` translation, `lang`/`dir` switching, `localStorage` key `dev313station.lang` |
 | `site.js` | Mobile menu, active section tabs, language toggle wiring, background meteors |

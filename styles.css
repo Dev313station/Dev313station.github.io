@@ -1022,6 +1022,114 @@ html[lang='ar'] .gallery-placeholder {
   margin-top: 0.4rem;
 }
 
+/* ---------- Links ---------- */
+
+.link-group + .link-group {
+  margin-top: 2.25rem;
+}
+
+.link-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.link-group-head h3 {
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+html[lang='ar'] .link-group-head h3 {
+  letter-spacing: 0;
+}
+
+.link-group-head p {
+  color: var(--text-color-tertiary);
+  font-size: 0.85rem;
+}
+
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.9rem;
+}
+
+.link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--background-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text-color);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.link-card:hover {
+  border-color: var(--primary-line);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px var(--shadow-color);
+}
+
+.link-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.link-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.link-domain {
+  direction: ltr;
+  unicode-bidi: isolate;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link-stars {
+  direction: ltr;
+  unicode-bidi: isolate;
+  flex: none;
+  padding: 0.12rem 0.5rem;
+  border: 1px solid var(--primary-line);
+  border-radius: 999px;
+  background: var(--primary-transparent);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.link-card h4 {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+html[lang='ar'] .link-card h4 {
+  letter-spacing: 0;
+}
+
+.link-card p {
+  color: var(--text-color-secondary);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
