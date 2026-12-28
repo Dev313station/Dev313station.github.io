@@ -192,6 +192,7 @@
       'footer.rights': '© 2026 Dev313station',
 
       'palette.open': 'Open command palette',
+      'palette.trigger': 'Search links…',
       'palette.placeholder': 'Jump to a section or search links…',
       'palette.empty': 'No results',
       'palette.hint': '↑↓ to move · Enter to open · Esc to close',
@@ -376,6 +377,7 @@
       'footer.rights': '© 2026 Dev313station',
 
       'palette.open': 'فتح لوحة الأوامر',
+      'palette.trigger': 'ابحث في الروابط…',
       'palette.placeholder': 'انتقل إلى قسم أو ابحث في الروابط…',
       'palette.empty': 'لا نتائج',
       'palette.hint': '↑↓ للتنقل · Enter للفتح · Esc للإغلاق',
