@@ -39,6 +39,7 @@
     <link rel="alternate" hreflang="ar" href="https://dev313station.github.io/?lang=ar" />
     <link rel="alternate" hreflang="x-default" href="https://dev313station.github.io/" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="classic.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -70,6 +71,11 @@
           if (theme === 'light') document.documentElement.dataset.theme = 'light';
           var density = localStorage.getItem('dev313station.density');
           if (density === 'compact') document.documentElement.dataset.density = 'compact';
+          var template = new URLSearchParams(window.location.search).get('template');
+          if (template !== 'classic' && template !== 'modern') {
+            template = localStorage.getItem('dev313station.template');
+          }
+          document.documentElement.dataset.template = template === 'classic' ? 'classic' : 'modern';
         } catch (e) {}
       })();
     </script>
@@ -190,6 +196,16 @@
         >
           <span class="lang-toggle-icon" aria-hidden="true">A/ع</span>
           <span data-i18n="nav.langTarget">العربية</span>
+        </button>
+        <button
+          class="template-toggle"
+          id="templateToggle"
+          type="button"
+          aria-label="Switch template"
+          data-i18n-aria-label="nav.template"
+          aria-pressed="false"
+        >
+          <span class="template-toggle-label" data-i18n="nav.templateClassic">Classic</span>
         </button>
       </nav>
     </header>
@@ -1473,5 +1489,6 @@
 
     <script src="i18n.js" defer></script>
     <script src="site.js" defer></script>
+    <script src="classic.js" defer></script>
   </body>
 </html>

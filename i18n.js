@@ -21,6 +21,9 @@
       'nav.langToggle': 'Switch language',
       'nav.langTarget': 'العربية',
       'nav.theme': 'Toggle light / dark theme',
+      'nav.template': 'Switch template',
+      'nav.templateClassic': 'Classic',
+      'nav.templateModern': 'Modern',
 
       'hero.badge': 'LOCAL-FIRST · OPEN SOURCE',
       'hero.headline': 'Security tooling that',
@@ -239,6 +242,9 @@
       'nav.langToggle': 'تبديل اللغة',
       'nav.langTarget': 'English',
       'nav.theme': 'تبديل الوضع الفاتح/الداكن',
+      'nav.template': 'تبديل القالب',
+      'nav.templateClassic': 'Classic',
+      'nav.templateModern': 'Modern',
 
       'hero.badge': 'محلي أولاً · مفتوح المصدر',
       'hero.headline': 'أدوات أمنية',

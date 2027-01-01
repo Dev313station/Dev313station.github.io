@@ -1,12 +1,14 @@
 /* Dev313station service worker — offline shell for the static page. */
-var CACHE_NAME = 'dev313station-v2';
+var CACHE_NAME = 'dev313station-v3';
 var ASSETS = [
   '/',
   'index.html',
   '404.html',
   'styles.css',
+  'classic.css',
   'i18n.js',
   'site.js',
+  'classic.js',
   'favicon.svg',
   'manifest.webmanifest',
   'icon-192.png',
@@ -20,6 +22,12 @@ var ASSETS = [
   'assets/fonts/PTMono-Regular.woff2',
   'assets/fonts/NotoSansArabic-Regular.ttf',
   'assets/fonts/NotoSansArabic-Bold.ttf',
+  'assets/fonts/notebook/Caveat-400-latin.woff2',
+  'assets/fonts/notebook/Kalam-400-latin.woff2',
+  'assets/fonts/notebook/Kalam-700-latin.woff2',
+  'assets/fonts/notebook/Marhey-400-arabic.woff2',
+  'assets/fonts/notebook/Marhey-400-latin.woff2',
+  'assets/fonts/notebook/Katibeh-400-arabic.woff2',
 ];
 
 self.addEventListener('install', function (event) {

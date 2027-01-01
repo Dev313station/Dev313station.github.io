@@ -622,6 +622,93 @@ test('Q: shareable language via ?lang= and hreflang alternates', () => {
   assert.match(html, /location\.search/);
 });
 
+test('T: template switcher markup, pre-paint and local assets', () => {
+  assert.doesNotMatch(html, /<html[^>]*data-template=/, 'template attribute is applied at runtime');
+  assert.match(html, /<link rel="stylesheet" href="styles\.css" \/>/);
+  assert.match(html, /<link rel="stylesheet" href="classic\.css" \/>/);
+  assert.match(html, /<script src="classic\.js" defer><\/script>/);
+  assert.match(html, /localStorage\.getItem\('dev313station\.template'\)/);
+  assert.match(html, /dataset\.template\s*=/);
+  assert.match(html, /get\('template'\)/);
+  const nav = html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
+  assert.match(nav, /id="templateToggle"/);
+  assert.match(nav, /data-i18n-aria-label="nav\.template"/);
+  assert.ok(
+    nav.indexOf('id="langToggle"') < nav.indexOf('id="templateToggle"'),
+    'template toggle sits after lang toggle',
+  );
+  for (const key of ['nav.template', 'nav.templateClassic', 'nav.templateModern']) {
+    assert.ok(dict.en[key] && dict.ar[key], `missing ${key}`);
+  }
+  for (const file of ['classic.css', 'classic.js']) {
+    assert.ok(existsSync(join(root, file)), `missing ${file}`);
+  }
+  const sw = read('sw.js');
+  assert.ok(sw.includes('classic.css') && sw.includes('classic.js'), 'service worker caches classic');
+  assert.ok(
+    sw.includes('assets/fonts/notebook/Caveat-400-latin.woff2'),
+    'service worker caches classic fonts',
+  );
+});
+
+test('U: classic skin stays scoped, self-contained and covers the key parts', () => {
+  const classicCss = read('classic.css');
+  const classicJs = read('classic.js');
+  assert.doesNotThrow(() => new Function(classicJs));
+  assert.match(classicJs, /dev313station\.template/);
+  assert.match(classicJs, /dataset\.template/);
+  assert.match(classicJs, /templateToggle/);
+  assert.match(classicJs, /d313:langchange/);
+  assert.doesNotMatch(classicCss, /@import/);
+  assert.doesNotMatch(classicCss, /url\(\s*['"]?https?:/);
+  assert.doesNotMatch(classicCss, /\son[a-z]+="/);
+  const withoutComments = classicCss.replace(/\/\*[\s\S]*?\*\//g, '');
+  const selectorBlocks = [...withoutComments.matchAll(/([^{}]+)\{/g)]
+    .map((m) => m[1].trim())
+    .filter((sel) => sel && !sel.startsWith('@'));
+  assert.ok(selectorBlocks.length > 40, 'expected a full classic skin');
+  for (const block of selectorBlocks) {
+    for (const part of block.split(',')) {
+      const sel = part.trim();
+      if (!sel) continue;
+      assert.ok(
+        sel.startsWith("html[data-template='classic']"),
+        `unscoped classic selector: ${sel}`,
+      );
+    }
+  }
+  for (const part of [
+    "html[data-template='classic'] body",
+    '.site-header',
+    '.hero',
+    '.card',
+    '.link-card',
+    '.gallery-tile',
+    '.site-footer',
+    '.palette-panel',
+    '.qr-panel',
+    '.toast',
+    '.fav-btn',
+    '.template-toggle',
+    'body::before',
+    '@media print',
+  ]) {
+    assert.ok(classicCss.includes(part), `classic.css missing ${part}`);
+  }
+  const fonts = [
+    'assets/fonts/notebook/Caveat-400-latin.woff2',
+    'assets/fonts/notebook/Kalam-400-latin.woff2',
+    'assets/fonts/notebook/Kalam-700-latin.woff2',
+    'assets/fonts/notebook/Marhey-400-arabic.woff2',
+    'assets/fonts/notebook/Marhey-400-latin.woff2',
+    'assets/fonts/notebook/Katibeh-400-arabic.woff2',
+  ];
+  for (const font of fonts) {
+    assert.ok(classicCss.includes(font), `classic.css missing font ${font}`);
+    assert.ok(existsSync(join(root, font)), `missing font file ${font}`);
+  }
+});
+
 test('scripts are syntactically valid and site.js wires the UI', () => {
   assert.doesNotThrow(() => new Function(i18nSource));
   assert.doesNotThrow(() => new Function(siteSource));
